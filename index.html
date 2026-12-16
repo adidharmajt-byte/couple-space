@@ -1,11 +1,6 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <script>
-  window.onerror = function(msg, url, line) {
-    alert("Error: " + msg + "\nDi baris ke: " + line);
-  };
-</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d93632"><title>Our Little Space — Shin-chan Edition</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
@@ -50,6 +45,23 @@ canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch
 .welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
 #app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#d93632;margin:8px 0;background:#fff9df;padding:10px;border-radius:14px;border:2px dashed #d93632}
 footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:700}
+
+.capsule-modal{position:fixed;inset:0;background:rgba(38,24,18,.82);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
+.capsule-box{background:linear-gradient(180deg,#fffdf5,#fff4cc);border:4px solid #ffd84d;border-radius:26px;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 4px #d93632;overflow:hidden}
+.capsule-head{background:linear-gradient(135deg,#d93632,#f06435);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #ffd84d}
+.capsule-head h3{margin:0;font-size:18px;text-shadow:1px 1px 0 #8f1b18}
+.capsule-close{background:#ffd84d;color:#49351f;border-radius:999px;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 #b88d14}
+.capsule-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+.polaroid-card{background:#ffffff;padding:12px 12px 18px;border-radius:8px;box-shadow:0 8px 20px rgba(56,43,36,.18);border:2px solid #f3e5ab;position:relative;transform:rotate(-1.2deg);transition:transform .2s}
+.polaroid-card:nth-child(even){transform:rotate(1.2deg)}
+.polaroid-card:hover{transform:rotate(0deg) scale(1.01)}
+.polaroid-tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(255,216,77,.75);border-left:2px dashed #e0b828;border-right:2px dashed #e0b828;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.polaroid-card img{width:100%;border-radius:4px;display:block;border:1px solid #eee}
+.polaroid-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.polaroid-note{font-size:17px;font-weight:900;color:#b82521;margin:8px 0 4px;text-align:center}
+.polaroid-caption{background:#fff9df;border-left:4px solid #ef5147;padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#4a3728;font-style:italic}
+.capsule-counter{display:inline-block;background:#ffd84d;color:#5c3d1e;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
 </style></head>
 <body>
@@ -94,16 +106,26 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <section id="tab-mood" class="panel hidden"><h2>Status Mood Shin-chan 🖍️</h2><p class="muted">Pilih ekspresi Shin-chan yang paling pas sama perasaanmu hari ini!</p>
 <div class="mood-grid" id="moods"></div><input id="moodNote" placeholder="Ada cerita seru atau keluh kesah hari ini?"><button id="saveMood">Bagikan mood</button><div id="moodList"></div>
 </section>
-
 <section id="tab-capsule" class="panel hidden"><h2>Kapsul Kenangan 💌</h2><p class="muted">Semua PAP otomatis tersimpan di Galeri. Pilih momen yang ingin dimasukkan ke kapsul khusus.</p>
 <div class="card"><h3>🗓️ Kapsul Anniversary</h3><input type="date" id="anniversaryDate"><p class="muted">Atur tanggal spesial untuk membuka kembali kenangan.</p><button id="saveAnniversary">Simpan tanggal</button></div>
-<div class="card" style="margin-top:12px"><h3>🫂 Aku Butuh Kenangan Kita</h3><p class="muted">Buka kumpulan foto dan pesan penguat kapan pun salah satu dari kalian sedang rapuh.</p><button id="comfort">Buka kenangan penguat</button></div>
-<div id="capsuleList"></div>
+<div class="card" style="margin-top:12px"><h3>🫂 Aku Butuh Kenangan Kita</h3><span class="capsule-counter" id="capsuleCount">0 kenangan tersimpan</span><p class="muted">Buka kumpulan foto dan pesan penguat dalam tampilan scrapbook spesial kapan pun salah satu dari kalian sedang rapuh.</p><button id="comfort">✨ Buka kenangan penguat</button></div>
 </section>
 
 <section id="tab-gallery" class="panel hidden"><h2>Galeri Kita 🎨</h2><p class="muted">PAP dan coretan kecil yang menjadi cerita kalian.</p><div id="galleryList"></div></section>
 </section>
-</main><footer>★ Dibuat dengan cinta dan sedikit keusilan ala Shin-chan ★ Our Little Space</footer>
+</main>
+
+<div id="capsuleModal" class="capsule-modal hidden">
+  <div class="capsule-box">
+    <div class="capsule-head">
+      <h3>💌 Kapsul Kenangan Kita</h3>
+      <button class="capsule-close" id="closeCapsule">✕ Tutup</button>
+    </div>
+    <div class="capsule-body" id="capsuleModalBody"></div>
+  </div>
+</div>
+
+<footer>★ Dibuat dengan cinta dan sedikit keusilan ala Shin-chan ★ Our Little Space</footer>
 <script>
 const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
@@ -130,7 +152,6 @@ function shinFace(type){
   const extra = type==='overthink' ? '<path d="M72 28 Q78 34 72 40" stroke="#4aa3df" stroke-width="2.5" fill="none"/>' : '';
   return `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="35" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><ellipse cx="32" cy="64" rx="15" ry="12" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><path d="M18 44 C18 18, 82 18, 82 44 C70 34, 30 34, 18 44 Z" fill="#2b2420"/><path d="${brow}" fill="none" stroke="#2b2420" stroke-width="6.5" stroke-linecap="round"/>${eyes}<circle cx="26" cy="63" r="4.5" fill="#ff8a8a" opacity=".75"/><circle cx="73" cy="63" r="4.5" fill="#ff8a8a" opacity=".75"/>${mouth}${extra}</svg>`;
 }
-
 const moods=[['happy','😆','Bahagia'],['love','🥰','Dimabuk cinta'],['miss','😘','Kangen'],['needy','🥺','Butuh perhatian'],['sad','😔','Sedih'],['overthink','😣','Banyak pikiran'],['angry','😡','Kesal'],['tired','😴','Lelah'],['hug','🤗','Butuh pelukan'],['fine','❤️','Baik-baik saja']];
 function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 
@@ -213,12 +234,33 @@ $('saveMood').onclick=async()=>{
   document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));render();
 };
 $('saveAnniversary').onclick=async()=>{await syncFromCloud();currentData.anniversary=$('anniversaryDate').value;await saveToCloud();alert('Tanggal anniversary disimpan ♡');};
-$('comfort').onclick=()=>{let selected=currentData.photos.filter(p=>p.capsule);alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.');};
+
+$('comfort').onclick=()=>{
+  let selected=currentData.photos.filter(p=>p.capsule);
+  if(!selected.length)return alert('Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu ya 💌');
+  $('capsuleModalBody').innerHTML=selected.map(p=>`
+    <div class="polaroid-card">
+      <div class="polaroid-tape"></div>
+      <img src="${p.data}" alt="Kenangan">
+      <div class="polaroid-meta">
+        <span class="cute-name">💌 ${esc(p.by)}</span>
+        <small class="muted">📅 ${new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small>
+      </div>
+      ${p.note?`<div class="polaroid-note">“${esc(p.note)}”</div>`:''}
+      ${p.caption?`<div class="polaroid-caption">${esc(p.caption)}</div>`:''}
+    </div>
+  `).join('');
+  $('capsuleModal').classList.remove('hidden');
+};
+$('closeCapsule').onclick=()=>$('capsuleModal').classList.add('hidden');
+$('capsuleModal').onclick=e=>{if(e.target===$('capsuleModal'))$('capsuleModal').classList.add('hidden');};
+
 function render(){
   if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
+  let capCount=d.photos.filter(p=>p.capsule).length;
+  $('capsuleCount').textContent=capCount+' kenangan tersimpan di kapsul';
   $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
   $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
-  $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0;line-height:1.45">${esc(p.caption)}</p>`:''}</div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
 }
 async function toggleCapsule(id){await syncFromCloud();let p=currentData.photos.find(x=>x.id===id);if(p){p.capsule=!p.capsule;await saveToCloud();render();}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
