@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <script>
+  window.onerror = function(msg, url, line) {
+    alert("Error: " + msg + "\nDi baris ke: " + line);
+  };
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d93632"><title>Our Little Space — Shin-chan Edition</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
