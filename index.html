@@ -11,6 +11,14 @@
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
+/* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN (MERAH & BIRU MUDA) --- */
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1000}
+.anniv-letter{background:linear-gradient(135deg,#fff5f5 0%,#eef8ff 100%);border:3px solid #4aa3df;border-radius:20px;padding:18px 16px;position:relative;box-shadow:0 8px 20px rgba(74,163,223,.22),inset 0 0 0 3px #ffd84d}
+.anniv-letter::before{content:"🖍️✨🦖";position:absolute;top:-13px;right:14px;background:#d93632;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #ffd84d}
+.anniv-names{display:inline-block;background:linear-gradient(90deg,#d93632,#4aa3df);color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:12px;margin:6px 0 10px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(56,43,36,.2)}
+.anniv-msg{font-size:13.5px;line-height:1.65;color:#382b24;margin:0;text-align:left}
+.btn-celebrate{background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%)!important;color:#fff!important;box-shadow:0 4px 0 #274963!important;animation:pulseBtn 1.5s infinite}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 :root{--red:#d93632;--red2:#ef5147;--yellow:#ffd84d;--cream:#fff9df;--ink:#382b24;--muted:#7d6b61;--blue:#4aa3df;--green:#59b86c}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;color:var(--ink);background-color:#fff8dc;background-image:radial-gradient(circle at 20px 25px,#ef514728 7px,transparent 8px),radial-gradient(circle at 85px 75px,#4aa3df28 8px,transparent 9px),radial-gradient(circle at 130px 30px,#59b86c28 7px,transparent 8px),linear-gradient(45deg,#ffd84d22 25%,transparent 25%,transparent 75%,#ffd84d22 75%);background-size:160px 120px}
@@ -106,9 +114,22 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <section id="tab-mood" class="panel hidden"><h2>Status Mood Shin-chan 🖍️</h2><p class="muted">Pilih ekspresi Shin-chan yang paling pas sama perasaanmu hari ini!</p>
 <div class="mood-grid" id="moods"></div><input id="moodNote" placeholder="Ada cerita seru atau keluh kesah hari ini?"><button id="saveMood">Bagikan mood</button><div id="moodList"></div>
 </section>
-<section id="tab-capsule" class="panel hidden"><h2>Kapsul Kenangan 💌</h2><p class="muted">Semua PAP otomatis tersimpan di Galeri. Pilih momen yang ingin dimasukkan ke kapsul khusus.</p>
-<div class="card"><h3>🗓️ Kapsul Anniversary</h3><div id="annivCountdown" class="hidden" style="background:linear-gradient(135deg,#fff2b2,#ffe484);border:2px dashed #d93632;border-radius:14px;padding:12px;text-align:center;margin:8px 0 12px"><div style="font-size:12px;font-weight:800;color:#7d6b61;margin-bottom:4px">⏳ Menuju Hari Spesial Kita:</div><div id="annivTimerText" style="font-size:17px;font-weight:900;color:#b82521"></div></div><input type="date" id="anniversaryDate"><p class="muted">Atur tanggal spesial untuk membuka kembali kenangan.</p><button id="saveAnniversary">Simpan tanggal</button></div>
-<div class="card" style="margin-top:12px"><h3>🫂 Aku Butuh Kenangan Kita</h3><span class="capsule-counter" id="capsuleCount">0 kenangan tersimpan</span><p class="muted">Buka kumpulan foto dan pesan penguat dalam tampilan scrapbook spesial kapan pun salah satu dari kalian sedang rapuh.</p><button id="comfort">✨ Buka kenangan penguat</button></div>
+<section id="tab-capsule" class="panel hidden">
+  <h2>Kapsul Anniversary 💌</h2>
+  <p class="muted">Semua PAP otomatis tersimpan di Galeri. Pilih momen terbaik untuk dikunci di dalam kapsul waktu hingga hari spesial kalian tiba.</p>
+  <div class="card">
+    <h3>🗓️ Kapsul Waktu Spesial</h3>
+    <span class="capsule-counter" id="capsuleCount">0 kenangan terkunci di kapsul</span>
+    <div id="annivCountdown" class="hidden" style="background:linear-gradient(135deg,#ffe5e5,#e6f5ff);border:2px dashed #d93632;border-radius:14px;padding:12px;text-align:center;margin:8px 0 12px">
+      <div style="font-size:12px;font-weight:800;color:#274963;margin-bottom:4px">⏳ Menuju Hari Anniversary Kita:</div>
+      <div id="annivTimerText" style="font-size:17px;font-weight:900;color:#d93632"></div>
+    </div>
+    <input type="date" id="anniversaryDate">
+    <div class="row">
+      <button class="secondary" id="saveAnniversary">Simpan tanggal</button>
+      <button id="openAnnivCapsule" disabled>🔒 Kapsul Terkunci</button>
+    </div>
+  </div>
 </section>
 
 <section id="tab-gallery" class="panel hidden"><h2>Galeri Kita 🎨</h2><p class="muted">PAP dan coretan kecil yang menjadi cerita kalian.</p><div id="galleryList"></div></section>
@@ -247,14 +268,66 @@ $('saveAnniversary').onclick=async()=>{
   
   $('saveAnniversary').disabled=false;
   $('saveAnniversary').textContent='Simpan tanggal';
+  celebrated=false;
   render();
   alert('Tanggal anniversary disimpan ♡');
 };
 
-$('comfort').onclick=()=>{
+let confettiAnim=null;
+function launchShinchanConfetti(){
+  let cvs=$('confettiCanvas');
+  if(!cvs){cvs=document.createElement('canvas');cvs.id='confettiCanvas';document.body.appendChild(cvs);}
+  const c=cvs.getContext('2d');
+  cvs.width=window.innerWidth;cvs.height=window.innerHeight;
+  const colors=['#d93632','#ef5147','#4aa3df','#7cc4f5','#ffd84d'];
+  const pieces=Array.from({length:130},()=>({
+    x:Math.random()*cvs.width,
+    y:Math.random()*cvs.height-cvs.height,
+    w:Math.random()*10+6,
+    h:Math.random()*6+4,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    vy:Math.random()*3+2,
+    vx:(Math.random()-0.5)*2,
+    rot:Math.random()*360,
+    vrot:(Math.random()-0.5)*8,
+    shape:Math.random()>0.7?'heart':'rect'
+  }));
+  let frames=0;
+  if(confettiAnim)cancelAnimationFrame(confettiAnim);
+  function draw(){
+    c.clearRect(0,0,cvs.width,cvs.height);
+    pieces.forEach(p=>{
+      p.y+=p.vy;p.x+=p.vx;p.rot+=p.vrot;
+      if(p.y>cvs.height){p.y=-20;p.x=Math.random()*cvs.width;}
+      c.save();c.translate(p.x,p.y);c.rotate(p.rot*Math.PI/180);
+      c.fillStyle=p.color;
+      if(p.shape==='heart'){c.font='16px sans-serif';c.fillText('❤️',-8,8);}
+      else{c.fillRect(-p.w/2,-p.h/2,p.w,p.h);}
+      c.restore();
+    });
+    frames++;
+    if(frames<420)confettiAnim=requestAnimationFrame(draw);
+    else c.clearRect(0,0,cvs.width,cvs.height);
+  }
+  draw();
+}
+
+function showAnniversaryModal(){
+  launchShinchanConfetti();
   let selected=currentData.photos.filter(p=>p.capsule);
-  if(!selected.length)return alert('Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu ya 💌');
-  $('capsuleModalBody').innerHTML=selected.map(p=>`
+  const letterHTML=`
+    <div class="anniv-letter">
+      <div style="text-align:center">
+        <div style="font-size:12px;font-weight:900;color:#4aa3df;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>
+        <div class="anniv-names">Adi Dharma Jaya Tirta<br>❤️ & ❤️<br>Lestina Greselin Limbong</div>
+      </div>
+      <p class="anniv-msg">
+        Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
+        Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
+      </p>
+    </div>
+  `;
+  const photosHTML=selected.length ? selected.map(p=>`
     <div class="polaroid-card">
       <div class="polaroid-tape"></div>
       <img src="${p.data}" alt="Kenangan">
@@ -265,25 +338,46 @@ $('comfort').onclick=()=>{
       ${p.note?`<div class="polaroid-note">“${esc(p.note)}”</div>`:''}
       ${p.caption?`<div class="polaroid-caption">${esc(p.caption)}</div>`:''}
     </div>
-  `).join('');
+  `).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+
+  $('capsuleModalBody').innerHTML=letterHTML+photosHTML;
   $('capsuleModal').classList.remove('hidden');
+}
+
+$('openAnnivCapsule').onclick=()=>{
+  const val=currentData.anniversary;
+  if(!val)return alert('Atur tanggal anniversary dulu ya 📅');
+  const diff=new Date(val+'T00:00:00').getTime()-Date.now();
+  if(diff>0)return alert('Sabar ya! Kapsul masih terkunci rapat sampai hari Anniversary tiba 🔒💕');
+  showAnniversaryModal();
 };
 $('closeCapsule').onclick=()=>$('capsuleModal').classList.add('hidden');
 $('capsuleModal').onclick=e=>{if(e.target===$('capsuleModal'))$('capsuleModal').classList.add('hidden');};
 
-let timerInterval=null;
+let timerInterval=null, celebrated=false;
 function startAnnivTimer(){
   if(timerInterval)clearInterval(timerInterval);
   const update=()=>{
-    const box=$('annivCountdown'),txt=$('annivTimerText'),val=currentData.anniversary;
-    if(!box||!txt)return;
-    if(!val){box.classList.add('hidden');return;}
+    const box=$('annivCountdown'),txt=$('annivTimerText'),btn=$('openAnnivCapsule'),val=currentData.anniversary;
+    if(!box||!txt||!btn)return;
+    if(!val){
+      box.classList.add('hidden');
+      btn.disabled=true;btn.classList.remove('btn-celebrate');btn.textContent='🔒 Kapsul Terkunci';
+      return;
+    }
     box.classList.remove('hidden');
     const target=new Date(val+'T00:00:00').getTime(),now=Date.now(),diff=target-now;
     if(diff<=0){
       txt.innerHTML='🎉 Selamat Hari Anniversary! Kapsul Siap Dibuka! 💕';
+      btn.disabled=false;
+      btn.classList.add('btn-celebrate');
+      btn.textContent='🎉 Buka Kejutan Anniversary!';
+      if(!celebrated){celebrated=true;launchShinchanConfetti();}
       return;
     }
+    btn.disabled=true;
+    btn.classList.remove('btn-celebrate');
+    btn.textContent='🔒 Terkunci Sampai Hari-H';
     const d=Math.floor(diff/86400000),
           h=Math.floor((diff%86400000)/3600000),
           m=Math.floor((diff%3600000)/60000),
@@ -298,7 +392,7 @@ function render(){
   if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
   startAnnivTimer();
   let capCount=d.photos.filter(p=>p.capsule).length;
-  $('capsuleCount').textContent=capCount+' kenangan tersimpan di kapsul';
+  $('capsuleCount').textContent=capCount+' kenangan terkunci di kapsul';
   $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
   $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<div style="display:flex;gap:8px;align-items:center"><button class="secondary" style="flex:1" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button><button class="light" style="padding:11px 14px;background:#ffe5e5;color:#b82521;box-shadow:0 4px 0 #e0a3a3" title="Hapus foto" onclick="deletePhoto(${p.id})">🗑️</button></div></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
 }
