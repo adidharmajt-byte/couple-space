@@ -107,7 +107,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <div class="mood-grid" id="moods"></div><input id="moodNote" placeholder="Ada cerita seru atau keluh kesah hari ini?"><button id="saveMood">Bagikan mood</button><div id="moodList"></div>
 </section>
 <section id="tab-capsule" class="panel hidden"><h2>Kapsul Kenangan 💌</h2><p class="muted">Semua PAP otomatis tersimpan di Galeri. Pilih momen yang ingin dimasukkan ke kapsul khusus.</p>
-<div class="card"><h3>🗓️ Kapsul Anniversary</h3><input type="date" id="anniversaryDate"><p class="muted">Atur tanggal spesial untuk membuka kembali kenangan.</p><button id="saveAnniversary">Simpan tanggal</button></div>
+<div class="card"><h3>🗓️ Kapsul Anniversary</h3><div id="annivCountdown" class="hidden" style="background:linear-gradient(135deg,#fff2b2,#ffe484);border:2px dashed #d93632;border-radius:14px;padding:12px;text-align:center;margin:8px 0 12px"><div style="font-size:12px;font-weight:800;color:#7d6b61;margin-bottom:4px">⏳ Menuju Hari Spesial Kita:</div><div id="annivTimerText" style="font-size:17px;font-weight:900;color:#b82521"></div></div><input type="date" id="anniversaryDate"><p class="muted">Atur tanggal spesial untuk membuka kembali kenangan.</p><button id="saveAnniversary">Simpan tanggal</button></div>
 <div class="card" style="margin-top:12px"><h3>🫂 Aku Butuh Kenangan Kita</h3><span class="capsule-counter" id="capsuleCount">0 kenangan tersimpan</span><p class="muted">Buka kumpulan foto dan pesan penguat dalam tampilan scrapbook spesial kapan pun salah satu dari kalian sedang rapuh.</p><button id="comfort">✨ Buka kenangan penguat</button></div>
 </section>
 
@@ -255,8 +255,31 @@ $('comfort').onclick=()=>{
 $('closeCapsule').onclick=()=>$('capsuleModal').classList.add('hidden');
 $('capsuleModal').onclick=e=>{if(e.target===$('capsuleModal'))$('capsuleModal').classList.add('hidden');};
 
+let timerInterval=null;
+function startAnnivTimer(){
+  if(timerInterval)clearInterval(timerInterval);
+  const update=()=>{
+    const box=$('annivCountdown'),txt=$('annivTimerText'),val=currentData.anniversary;
+    if(!val){box.classList.add('hidden');return;}
+    box.classList.remove('hidden');
+    const target=new Date(val+'T00:00:00').getTime(),now=Date.now(),diff=target-now;
+    if(diff<=0){
+      txt.innerHTML='🎉 Selamat Hari Anniversary! Kapsul Siap Dibuka! 💕';
+      return;
+    }
+    const d=Math.floor(diff/86400000),
+          h=Math.floor((diff%86400000)/3600000),
+          m=Math.floor((diff%3600000)/60000),
+          s=Math.floor((diff%60000)/1000);
+    txt.innerHTML=`${d} Hari · ${h} Jam · ${m} Menit · ${s} Detik 💖`;
+  };
+  update();
+  timerInterval=setInterval(update,1000);
+}
+
 function render(){
   if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
+  startAnnivTimer();
   let capCount=d.photos.filter(p=>p.capsule).length;
   $('capsuleCount').textContent=capCount+' kenangan tersimpan di kapsul';
   $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
