@@ -57,6 +57,8 @@ canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch
 .mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
 .mood-btn.selected{background:#ffe484;border-color:#d93632;outline:2px solid #d93632;transform:scale(1.03)}
 #app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#d93632;margin:8px 0;background:#fff9df;padding:10px;border-radius:14px;border:2px dashed #d93632}
+.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147;letter-spacing:.3px}
+.welcome-pill{display:inline-block;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:4px 12px;border-radius:14px;font-size:18px;font-weight:900}
 footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:700}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
 </style></head>
@@ -171,7 +173,7 @@ async function saveToCloud(){
 }
 function enter(c,n){
   room=c;currentUser=n;$('gate').classList.add('hidden');$('app').style.display='block';
-  $('welcome').textContent='Welcome, '+n+' 💕';$('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
+  $('welcome').innerHTML=`Hai, <span class="welcome-pill">🖍️ ${esc(n)}</span> 💕`;$('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
 }
 $('create').onclick=async()=>{
   let n=$('creator').value.trim();if(!n)return alert('Isi nama panggilan dulu ya.');
@@ -234,9 +236,9 @@ $('saveAnniversary').onclick=async()=>{await syncFromCloud();currentData.anniver
 $('comfort').onclick=()=>{let selected=currentData.photos.filter(p=>p.capsule);alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.');};
 function render(){
   if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
-  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;flex-shrink:0">${shinFace(m.face||'happy')}</div><div><b>${esc(m.by)} · ${esc(m.mood)}</b><p style="margin:4px 0">${esc(m.note||'')}</p><small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
-  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:8px 0 4px"><b>${esc(p.by)}</b> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
-  $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:8px 0 4px"><b>${esc(p.by)}</b> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0;line-height:1.45">${esc(p.caption)}</p>`:''}</div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
+    $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;flex-shrink:0">${shinFace(m.face||'happy')}</div><div><span class="cute-name">🐾 ${esc(m.by)}</span> · <b>${esc(m.mood)}</b><p style="margin:6px 0 4px">${esc(m.note||'')}</p><small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
+  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
+  $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0;line-height:1.45">${esc(p.caption)}</p>`:''}</div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
 }
 async function toggleCapsule(id){await syncFromCloud();let p=currentData.photos.find(x=>x.id===id);if(p){p.capsule=!p.capsule;await saveToCloud();render();}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
