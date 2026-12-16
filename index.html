@@ -238,9 +238,13 @@ $('saveAnniversary').onclick=async()=>{
   if(!chosenDate)return alert('Pilih tanggalnya dulu ya 📅');
   $('saveAnniversary').disabled=true;
   $('saveAnniversary').textContent='Menyimpan...';
-  await syncFromCloud();
+  
+  const {data}=await db.from('couple_rooms').select('data').eq('code',room).single();
+  if(data && data.data) currentData=data.data;
+  
   currentData.anniversary=chosenDate;
   await saveToCloud();
+  
   $('saveAnniversary').disabled=false;
   $('saveAnniversary').textContent='Simpan tanggal';
   render();
@@ -272,6 +276,7 @@ function startAnnivTimer(){
   if(timerInterval)clearInterval(timerInterval);
   const update=()=>{
     const box=$('annivCountdown'),txt=$('annivTimerText'),val=currentData.anniversary;
+    if(!box||!txt)return;
     if(!val){box.classList.add('hidden');return;}
     box.classList.remove('hidden');
     const target=new Date(val+'T00:00:00').getTime(),now=Date.now(),diff=target-now;
