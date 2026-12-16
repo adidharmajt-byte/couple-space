@@ -183,11 +183,17 @@ canvas.onpointerup=()=>drawing=false;
 document.querySelectorAll('[data-sticker]').forEach(b=>b.onclick=()=>{if(!image)return alert('Pilih foto dulu.');let s=prompt('Posisi stiker? Ketik: tengah / atas / bawah','atas');let y=s==='bawah'?760:s==='tengah'?450:150;strokes.push({sticker:b.dataset.sticker,points:[{x:450,y}]});redraw()});
 $('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};
 $('savePap').onclick=async()=>{
-  if(!image)return;$('savePap').disabled=true;$('savePap').textContent='Mengirim...';await syncFromCloud();
-  let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();
-  currentData.photos.unshift({id:Date.now(),by:currentUser,data:canvas.toDataURL('image/jpeg',.72),note,caption,date:new Date().toISOString(),capsule:false});
-  await saveToCloud();$('savePap').disabled=false;$('savePap').textContent='Simpan PAP ♡';
-  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();
+  if(!image)return;$('savePap').disabled=true;$('savePap').textContent='Mengirim...';
+  canvas.toBlob(async blob=>{
+    const fileName=room+'/'+Date.now()+'.jpg';
+    const {error:upErr}=await db.storage.from('pap-photos').upload(fileName,blob,{contentType:'image/jpeg'});
+    let imgUrl=upErr ? canvas.toDataURL('image/jpeg',.65) : db.storage.from('pap-photos').getPublicUrl(fileName).data.publicUrl;
+    await syncFromCloud();
+    let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();
+    currentData.photos.unshift({id:Date.now(),by:currentUser,data:imgUrl,note,caption,date:new Date().toISOString(),capsule:false});
+    await saveToCloud();$('savePap').disabled=false;$('savePap').textContent='Simpan PAP ♡';
+    $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();
+  },'image/jpeg',.82);
 };
 moods.forEach(([type,e,t])=>{
   let b=document.createElement('button');b.type='button';b.className='mood-btn';b.innerHTML=`${shinFace(type)}<span>${t}</span>`;
