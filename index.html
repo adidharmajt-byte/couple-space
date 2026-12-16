@@ -139,6 +139,18 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let room=null, currentUser='', currentData={members:[],photos:[],moods:[],anniversary:'',capsules:[]}, image=null, strokes=[];
 
+(function(){
+  const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
+  x.fillStyle='#d93632';x.beginPath();x.roundRect(0,0,512,512,110);x.fill();
+  const img=new Image();
+  img.onload=()=>{x.drawImage(img,36,36,440,440);const png=c.toDataURL('image/png');
+    document.querySelector('link[rel="apple-touch-icon"]')?.setAttribute('href',png);
+    const m={name:'Our Little Space',short_name:'Little Space',start_url:'/',display:'standalone',background_color:'#fff8dc',theme_color:'#d93632',icons:[{src:png,sizes:'512x512',type:'image/png'}]};
+    document.querySelector('link[rel="manifest"]')?.setAttribute('href','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m)));
+  };
+  img.src='icon.svg';
+})();
+
 function shinFace(type){
   const brow = type==='angry' ? 'M25 36 L45 45 M75 36 L55 45' :
                type==='sad'||type==='needy'||type==='tired' ? 'M24 44 Q35 39 45 45 M76 44 Q65 39 55 45' :
