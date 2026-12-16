@@ -162,7 +162,7 @@ async function syncFromCloud(){
 }
 async function saveToCloud(){
   if(!room)return;
-  const {error}=await db.from('couple_rooms').upsert({code:room,data:currentData,updated_at:new Date().toISOString()});
+  const {error}=await db.from('couple_rooms').upsert({code:room,data:currentData});
   if(error)alert('Gagal menyimpan: '+error.message);
 }
 function enter(c,n){
@@ -233,7 +233,19 @@ $('saveMood').onclick=async()=>{
   await saveToCloud();$('saveMood').disabled=false;$('moodNote').value='';$('moodNote').dataset.choice='';$('moodNote').dataset.face='';
   document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));render();
 };
-$('saveAnniversary').onclick=async()=>{await syncFromCloud();currentData.anniversary=$('anniversaryDate').value;await saveToCloud();alert('Tanggal anniversary disimpan ♡');};
+$('saveAnniversary').onclick=async()=>{
+  const chosenDate=$('anniversaryDate').value;
+  if(!chosenDate)return alert('Pilih tanggalnya dulu ya 📅');
+  $('saveAnniversary').disabled=true;
+  $('saveAnniversary').textContent='Menyimpan...';
+  await syncFromCloud();
+  currentData.anniversary=chosenDate;
+  await saveToCloud();
+  $('saveAnniversary').disabled=false;
+  $('saveAnniversary').textContent='Simpan tanggal';
+  render();
+  alert('Tanggal anniversary disimpan ♡');
+};
 
 $('comfort').onclick=()=>{
   let selected=currentData.photos.filter(p=>p.capsule);
