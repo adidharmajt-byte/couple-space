@@ -101,7 +101,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <div id="created" class="hidden"><p>Kode ruang kalian (simpan & bagikan ke pasangan):</p><div class="code" id="codeOut"></div><button class="secondary" id="copyCode">Salin kode</button></div>
 </section>
 <section id="app">
-<div class="panel"><div class="row" style="align-items:center"><div><h2 id="welcome">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo">Ruang pribadi kalian berdua.</p></div><button class="light" id="refreshBtn" style="max-width:115px">🔄 Segarkan</button><button class="light" id="leave" style="max-width:95px">Keluar</button></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><h2 id="welcome" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:18px">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo" style="margin:0;font-size:12px">Ruang pribadi kalian berdua.</p></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="light" id="refreshBtn" title="Segarkan" style="padding:8px 11px;font-size:14px">🔄</button><button class="light" id="leave" style="padding:8px 12px;font-size:13px">Keluar</button></div></div>
 <div class="tabs">
 <button class="active" data-tab="pap">📸 PAP & Coretan</button><button data-tab="mood">🖍️ Status Mood</button><button data-tab="capsule">💌 Kapsul Kenangan</button><button data-tab="gallery">🎨 Galeri Kita</button>
 </div></div>
@@ -174,7 +174,7 @@ async function saveToCloud(){
 }
 function enter(c,n){
   room=c;currentUser=n;$('gate').classList.add('hidden');$('app').style.display='block';
-  $('welcome').innerHTML=`Hai, <span class="welcome-pill">🖍️ ${esc(n)}</span> 💕`;$('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
+    $('welcome').innerHTML=`<span>Hai,</span><span class="welcome-pill">🖍️ ${esc(n)}</span><span>💕</span>`;
 }
 $('create').onclick=async()=>{
   let n=$('creator').value.trim();if(!n)return alert('Isi nama panggilan dulu ya.');
@@ -219,25 +219,7 @@ $('savePap').onclick=async()=>{
   let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();
   currentData.photos.unshift({id:Date.now(),by:currentUser,data:canvas.toDataURL('image/jpeg',.72),note,caption,date:new Date().toISOString(),capsule:false});
   await saveToCloud();$('savePap').disabled=false;$('savePap').textContent='Simpan PAP ♡';
-  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();
-};
-moods.forEach(([type,e,t])=>{
-  let b=document.createElement('button');b.type='button';b.className='mood-btn';b.innerHTML=`${shinFace(type)}<span>${t}</span>`;
-  b.onclick=()=>{document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('moodNote').dataset.choice=e+' '+t;$('moodNote').dataset.face=type;};
-  $('moods').append(b);
-});
-$('saveMood').onclick=async()=>{
-  let v=$('moodNote').dataset.choice,face=$('moodNote').dataset.face||'happy';if(!v)return alert('Pilih ekspresi mood Shin-chan dulu ya.');
-  $('saveMood').disabled=true;await syncFromCloud();
-  currentData.moods.unshift({by:currentUser,mood:v,face:face,note:$('moodNote').value,date:new Date().toISOString()});
-  await saveToCloud();$('saveMood').disabled=false;$('moodNote').value='';$('moodNote').dataset.choice='';$('moodNote').dataset.face='';
-  document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));render();
-};
-$('saveAnniversary').onclick=async()=>{await syncFromCloud();currentData.anniversary=$('anniversaryDate').value;await saveToCloud();alert('Tanggal anniversary disimpan ♡');};
-$('comfort').onclick=()=>{let selected=currentData.photos.filter(p=>p.capsule);alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.');};
-function render(){
-  if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
-    $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;flex-shrink:0">${shinFace(m.face||'happy')}</div><div><span class="cute-name">🐾 ${esc(m.by)}</span> · <b>${esc(m.mood)}</b><p style="margin:6px 0 4px">${esc(m.note||'')}</p><small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
+  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
   $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
   $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0;line-height:1.45">${esc(p.caption)}</p>`:''}</div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
 }
