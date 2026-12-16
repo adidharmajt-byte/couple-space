@@ -306,8 +306,8 @@ function launchShinchanConfetti(){
       c.restore();
     });
     frames++;
-    if(frames<420)confettiAnim=requestAnimationFrame(draw);
-    else c.clearRect(0,0,cvs.width,cvs.height);
+        if(frames<420)confettiAnim=requestAnimationFrame(draw);
+    else cvs.remove();
   }
   draw();
 }
