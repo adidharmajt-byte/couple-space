@@ -3,32 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d93632"><title>Our Little Space — Shin-chan Edition</title>
+<script src="https://jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Little Space">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Our Little Space">
 <style>
 :root{--red:#d93632;--red2:#ef5147;--yellow:#ffd84d;--cream:#fff9df;--ink:#382b24;--muted:#7d6b61;--blue:#4aa3df;--green:#59b86c}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;
-  color:var(--ink);
-  background-color:#fff8dc;
-  background-image:
-    radial-gradient(circle at 20px 25px, #ef514728 7px, transparent 8px),
-    radial-gradient(circle at 85px 75px, #4aa3df28 8px, transparent 9px),
-    radial-gradient(circle at 130px 30px, #59b86c28 7px, transparent 8px),
-    linear-gradient(45deg, #ffd84d22 25%, transparent 25%, transparent 75%, #ffd84d22 75%);
-  background-size:160px 120px;
-}
+body{margin:0;font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;color:var(--ink);background-color:#fff8dc;background-image:radial-gradient(circle at 20px 25px,#ef514728 7px,transparent 8px),radial-gradient(circle at 85px 75px,#4aa3df28 8px,transparent 9px),radial-gradient(circle at 130px 30px,#59b86c28 7px,transparent 8px),linear-gradient(45deg,#ffd84d22 25%,transparent 25%,transparent 75%,#ffd84d22 75%);background-size:160px 120px}
 header{background:linear-gradient(135deg,#d93632,#f06435);color:white;padding:18px 14px;text-align:center;border-bottom:6px solid #ffd84d;box-shadow:0 4px 12px #d9363230}
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
 header h1{margin:0;font-size:23px;letter-spacing:1px;text-shadow:2px 2px 0 #8f1b18}
@@ -54,39 +39,20 @@ button:disabled{opacity:.5}
 canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch-action:none;background:#fff}
 .mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
 .mood-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:#fff9df;border:2px solid #f5d65b;border-radius:16px;box-shadow:0 3px 0 #e0ba34;color:var(--ink);gap:4px}
-.mood-btn svg{width:46px;height:46px}
-.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
+.mood-btn svg{width:46px;height:46px}.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
 .mood-btn.selected{background:#ffe484;border-color:#d93632;outline:2px solid #d93632;transform:scale(1.03)}
+.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147}
+.welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
 #app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#d93632;margin:8px 0;background:#fff9df;padding:10px;border-radius:14px;border:2px dashed #d93632}
-.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147;letter-spacing:.3px}
-.welcome-pill{display:inline-block;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:4px 12px;border-radius:14px;font-size:18px;font-weight:900}
 footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:700}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
 </style></head>
 <body>
 <header>
   <div class="brand">
-    <svg class="mascot" viewBox="0 0 100 100" aria-label="Shin-chan">
-      <circle cx="50" cy="54" r="36" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/>
-      <ellipse cx="32" cy="64" rx="16" ry="13" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/>
-      <path d="M18 44 C18 18, 82 18, 82 44 C70 34, 30 34, 18 44 Z" fill="#2b2420"/>
-      <path d="M27 42 Q37 33 46 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/>
-      <path d="M54 42 Q64 33 73 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="37" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="37" cy="52" r="2.5" fill="#2b2424"/>
-      <circle cx="63" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="63" cy="52" r="2.5" fill="#2b2424"/>
-      <circle cx="26" cy="64" r="5" fill="#ff8a8a" opacity=".7"/><circle cx="72" cy="64" r="5" fill="#ff8a8a" opacity=".7"/>
-      <ellipse cx="52" cy="72" rx="7" ry="6" fill="#d93632" stroke="#382b24" stroke-width="3"/>
-    </svg>
+    <svg class="mascot" viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><ellipse cx="32" cy="64" rx="16" ry="13" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><path d="M18 44 C18 18, 82 18, 82 44 C70 34, 30 34, 18 44 Z" fill="#2b2420"/><path d="M27 42 Q37 33 46 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><path d="M54 42 Q64 33 73 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="37" cy="52" r="2.5" fill="#2b2424"/><circle cx="63" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="63" cy="52" r="2.5" fill="#2b2424"/><circle cx="26" cy="64" r="5" fill="#ff8a8a" opacity=".7"/><circle cx="72" cy="64" r="5" fill="#ff8a8a" opacity=".7"/><ellipse cx="52" cy="72" rx="7" ry="6" fill="#d93632" stroke="#382b24" stroke-width="3"/></svg>
     <div><h1>★ OUR LITTLE SPACE ★</h1><p>Dunia kecil berdua ala Kasukabe! 🖍️🦖</p></div>
-    <svg class="mascot" viewBox="0 0 100 100" aria-label="Shiro">
-      <ellipse cx="22" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(20 22 48)"/>
-      <ellipse cx="78" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(-20 78 48)"/>
-      <circle cx="50" cy="52" r="32" fill="#fff" stroke="#382b24" stroke-width="4"/>
-      <circle cx="39" cy="48" r="3.5" fill="#2b2424"/><circle cx="61" cy="48" r="3.5" fill="#2b2424"/>
-      <ellipse cx="50" cy="56" rx="4.5" ry="3.5" fill="#2b2424"/>
-      <path d="M43 63 Q50 69 57 63" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/>
-      <path d="M28 78 Q50 86 72 78" fill="none" stroke="#4aa3df" stroke-width="6" stroke-linecap="round"/>
-    </svg>
+    <svg class="mascot" viewBox="0 0 100 100"><ellipse cx="22" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(20 22 48)"/><ellipse cx="78" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(-20 78 48)"/><circle cx="50" cy="52" r="32" fill="#fff" stroke="#382b24" stroke-width="4"/><circle cx="39" cy="48" r="3.5" fill="#2b2424"/><circle cx="61" cy="48" r="3.5" fill="#2b2424"/><ellipse cx="50" cy="56" rx="4.5" ry="3.5" fill="#2b2424"/><path d="M43 63 Q50 69 57 63" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/><path d="M28 78 Q50 86 72 78" fill="none" stroke="#4aa3df" stroke-width="6" stroke-linecap="round"/></svg>
   </div>
 </header>
 <main>
@@ -100,6 +66,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <p class="muted" id="gateMsg">Status: Terhubung ke server Kasukabe ✨</p>
 <div id="created" class="hidden"><p>Kode ruang kalian (simpan & bagikan ke pasangan):</p><div class="code" id="codeOut"></div><button class="secondary" id="copyCode">Salin kode</button></div>
 </section>
+
 <section id="app">
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><h2 id="welcome" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:18px">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo" style="margin:0;font-size:12px">Ruang pribadi kalian berdua.</p></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="light" id="refreshBtn" title="Segarkan" style="padding:8px 11px;font-size:14px">🔄</button><button class="light" id="leave" style="padding:8px 12px;font-size:13px">Keluar</button></div></div>
 <div class="tabs">
@@ -174,7 +141,8 @@ async function saveToCloud(){
 }
 function enter(c,n){
   room=c;currentUser=n;$('gate').classList.add('hidden');$('app').style.display='block';
-    $('welcome').innerHTML=`<span>Hai,</span><span class="welcome-pill">🖍️ ${esc(n)}</span><span>💕</span>`;
+  $('welcome').innerHTML=`<span>Hai,</span><span class="welcome-pill">🖍️ ${esc(n)}</span><span>💕</span>`;
+  $('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
 }
 $('create').onclick=async()=>{
   let n=$('creator').value.trim();if(!n)return alert('Isi nama panggilan dulu ya.');
@@ -199,7 +167,7 @@ $('join').onclick=async()=>{
   }
   enter(c,n);
 };
-$('refreshBtn').onclick=async()=>{$('refreshBtn').textContent='⏳...';await syncFromCloud();$('refreshBtn').textContent='🔄 Segarkan';};
+$('refreshBtn').onclick=async()=>{$('refreshBtn').textContent='⏳';await syncFromCloud();$('refreshBtn').textContent='🔄';};
 $('leave').onclick=()=>{room=null;$('app').style.display='none';$('gate').classList.remove('hidden')};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
@@ -219,7 +187,25 @@ $('savePap').onclick=async()=>{
   let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();
   currentData.photos.unshift({id:Date.now(),by:currentUser,data:canvas.toDataURL('image/jpeg',.72),note,caption,date:new Date().toISOString(),capsule:false});
   await saveToCloud();$('savePap').disabled=false;$('savePap').textContent='Simpan PAP ♡';
-  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
+  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render();
+};
+moods.forEach(([type,e,t])=>{
+  let b=document.createElement('button');b.type='button';b.className='mood-btn';b.innerHTML=`${shinFace(type)}<span>${t}</span>`;
+  b.onclick=()=>{document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('moodNote').dataset.choice=e+' '+t;$('moodNote').dataset.face=type;};
+  $('moods').append(b);
+});
+$('saveMood').onclick=async()=>{
+  let v=$('moodNote').dataset.choice,face=$('moodNote').dataset.face||'happy';if(!v)return alert('Pilih ekspresi mood Shin-chan dulu ya.');
+  $('saveMood').disabled=true;await syncFromCloud();
+  currentData.moods.unshift({by:currentUser,mood:v,face:face,note:$('moodNote').value,date:new Date().toISOString()});
+  await saveToCloud();$('saveMood').disabled=false;$('moodNote').value='';$('moodNote').dataset.choice='';$('moodNote').dataset.face='';
+  document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));render();
+};
+$('saveAnniversary').onclick=async()=>{await syncFromCloud();currentData.anniversary=$('anniversaryDate').value;await saveToCloud();alert('Tanggal anniversary disimpan ♡');};
+$('comfort').onclick=()=>{let selected=currentData.photos.filter(p=>p.capsule);alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.');};
+function render(){
+  if(!room)return;let d=currentData;$('anniversaryDate').value=d.anniversary||'';
+  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
   $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
   $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0;line-height:1.45">${esc(p.caption)}</p>`:''}</div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
 }
