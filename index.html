@@ -260,9 +260,21 @@ function render(){
   let capCount=d.photos.filter(p=>p.capsule).length;
   $('capsuleCount').textContent=capCount+' kenangan tersimpan di kapsul';
   $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
-  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
+  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<div style="display:flex;gap:8px;align-items:center"><button class="secondary" style="flex:1" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button><button class="light" style="padding:11px 14px;background:#ffe5e5;color:#b82521;box-shadow:0 4px 0 #e0a3a3" title="Hapus foto" onclick="deletePhoto(${p.id})">🗑️</button></div></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
 }
 async function toggleCapsule(id){await syncFromCloud();let p=currentData.photos.find(x=>x.id===id);if(p){p.capsule=!p.capsule;await saveToCloud();render();}}
+async function deletePhoto(id){
+  if(!confirm('Yakin mau hapus foto ini? 🗑️'))return;
+  await syncFromCloud();
+  let target=currentData.photos.find(x=>x.id===id);
+  if(target && target.data && target.data.includes('/pap-photos/')){
+    let filePath=target.data.split('/pap-photos/')[1];
+    if(filePath)await db.storage.from('pap-photos').remove([decodeURIComponent(filePath)]);
+  }
+  currentData.photos=currentData.photos.filter(x=>x.id!==id);
+  await saveToCloud();
+  render();
+}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
 </body>
