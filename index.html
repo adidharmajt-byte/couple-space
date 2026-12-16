@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#38243f"><title>Our Little Space — Shin-chan Color Theme</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--plum:#d93632;--plum2:#ef5147;--pink:#ffe16b;--pink2:#fff9df;--ink:#3d3430;--muted:#8b7770;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8dc,#ffe9e3 55%,#e7f5ff);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
@@ -17,7 +18,7 @@ button{border:0;border-radius:12px;padding:11px 15px;background:var(--plum2);col
 .photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #efb64d;border-radius:15px;padding:12px;margin:10px 0;background:#fffdf4}
 canvas{width:100%;height:auto;border:1px dashed #d8bfd4;border-radius:12px;touch-action:none;background:#fff}
 .mood{font-size:25px;padding:8px}.mood.selected{outline:2px solid #d77da8;background:#fff}
-#app{display:none}.code{font-size:24px;letter-spacing:4px;font-weight:800;text-align:center;color:#8b4772}
+#app{display:none}.code{font-size:24px;letter-spacing:4px;font-weight:800;text-align:center;color:#8b4772;margin:8px 0}
 footer{text-align:center;color:#9b879b;font-size:12px;padding:20px}
 @media(max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:22px}}
 </style></head>
@@ -31,12 +32,12 @@ footer{text-align:center;color:#9b879b;font-size:12px;padding:20px}
 <div class="card"><h3>Buat ruang baru</h3><input id="creator" placeholder="Nama panggilanmu"><button id="create">Buat kode pasangan</button><p class="muted">Kode akan dibuat untuk dibagikan kepada pasangan.</p></div>
 <div class="card"><h3>Gabung ruang</h3><input id="joinName" placeholder="Nama panggilanmu"><input id="joinCode" placeholder="Masukkan kode pasangan"><button id="join">Gabung dengan kode</button></div>
 </div>
-<p class="muted" id="gateMsg">Catatan: mode demo menyimpan data di perangkat ini saja. Sinkronisasi antar-HP perlu menghubungkan proyek Supabase (petunjuk ada di README).</p>
-<div id="created" class="hidden"><p>Kode ruang kalian:</p><div class="code" id="codeOut"></div><button class="secondary" id="copyCode">Salin kode</button></div>
+<p class="muted" id="gateMsg">Status: Terhubung ke server pasangan ✨</p>
+<div id="created" class="hidden"><p>Kode ruang kalian (simpan & bagikan ke pasangan):</p><div class="code" id="codeOut"></div><button class="secondary" id="copyCode">Salin kode</button></div>
 </section>
 
 <section id="app">
-<div class="panel"><div class="row" style="align-items:center"><div><h2 id="welcome">Hai, partner kesayangan! 🌈</h2><p class="muted">Ruang pribadi kalian berdua.</p></div><button class="light" id="leave" style="max-width:120px">Keluar</button></div>
+<div class="panel"><div class="row" style="align-items:center"><div><h2 id="welcome">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo">Ruang pribadi kalian berdua.</p></div><button class="light" id="refreshBtn" style="max-width:110px">🔄 Segarkan</button><button class="light" id="leave" style="max-width:100px">Keluar</button></div>
 <div class="tabs">
 <button class="active" data-tab="pap">📸 PAP & Coretan</button><button data-tab="mood">🥰 Status Mood</button><button data-tab="capsule">💌 Kapsul Kenangan</button><button data-tab="gallery">🎨 Galeri Kita</button>
 </div></div>
@@ -68,19 +69,84 @@ footer{text-align:center;color:#9b879b;font-size:12px;padding:20px}
 </section>
 </main><footer>★ Dibuat dengan cinta dan sedikit keusilan ★ Our Little Space</footer>
 <script>
+const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const key='ourLittleSpaceDemo';
-let state=JSON.parse(localStorage.getItem(key)||'{}'), room=null, currentUser='', image=null, strokes=[], redoStack=[];
+let room=null, currentUser='', currentData={members:[],photos:[],moods:[],anniversary:'',capsules:[]}, image=null, strokes=[], redoStack=[];
 const moods=[['😆','Bahagia'],['🥰','Dimabuk cinta'],['😘','Kangen'],['🥺','Butuh perhatian'],['😔','Sedih'],['😣','Banyak pikiran'],['😡','Kesal'],['😴','Lelah'],['🤗','Butuh pelukan'],['❤️','Baik-baik saja']];
-function persist(){localStorage.setItem(key,JSON.stringify(state))}
-function roomData(){return state[room]||(state[room]={members:[],photos:[],moods:[],anniversary:'',capsules:[]})}
+
 function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function enter(c,n){room=c;currentUser=n;roomData();persist();$('gate').classList.add('hidden');$('app').style.display='block';$('welcome').textContent='Welcome, '+n+' 💕';render()}
-$('create').onclick=()=>{let n=$('creator').value.trim();if(!n)return alert('Isi nama panggilan dulu ya.');let c=code();state[c]={members:[n],photos:[],moods:[],anniversary:'',capsules:[]};persist();$('created').classList.remove('hidden');$('codeOut').textContent=c;enter(c,n)}
-$('copyCode').onclick=()=>navigator.clipboard?.writeText($('codeOut').textContent);
-$('join').onclick=()=>{let n=$('joinName').value.trim(),c=$('joinCode').value.trim().toUpperCase();if(!n||!c)return alert('Isi nama dan kode dulu ya.');if(!state[c])return alert('Kode tidak ditemukan di perangkat demo ini. Untuk lintas HP, aktifkan database sesuai README.');if(!state[c].members.includes(n)&&state[c].members.length<2)state[c].members.push(n);persist();enter(c,n)}
-$('leave').onclick=()=>{room=null;$('app').style.display='none';$('gate').classList.remove('hidden')}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['pap','mood','capsule','gallery'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));render()});
+
+async function syncFromCloud(){
+  if(!room)return;
+  const {data,error}=await db.from('couple_rooms').select('data').eq('code',room).single();
+  if(!error && data){currentData=data.data;render();}
+}
+
+async function saveToCloud(){
+  if(!room)return;
+  const {error}=await db.from('couple_rooms').upsert({code:room,data:currentData,updated_at:new Date().toISOString()});
+  if(error)alert('Gagal menyimpan ke server: '+error.message);
+}
+
+function enter(c,n){
+  room=c;currentUser=n;
+  $('gate').classList.add('hidden');
+  $('app').style.display='block';
+  $('welcome').textContent='Welcome, '+n+' 💕';
+  $('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';
+  render();
+}
+
+$('create').onclick=async()=>{
+  let n=$('creator').value.trim();
+  if(!n)return alert('Isi nama panggilan dulu ya.');
+  $('create').disabled=true;$('create').textContent='Membuat ruang...';
+  let c=code();
+  currentData={members:[n],photos:[],moods:[],anniversary:'',capsules:[]};
+  const {error}=await db.from('couple_rooms').insert({code:c,data:currentData});
+  $('create').disabled=false;$('create').textContent='Buat kode pasangan';
+  if(error)return alert('Error koneksi Supabase: '+error.message);
+  $('created').classList.remove('hidden');
+  $('codeOut').textContent=c;
+  alert('Ruang berhasil dibuat! Catat kode kalian: '+c);
+  enter(c,n);
+};
+
+$('copyCode').onclick=()=>{navigator.clipboard?.writeText($('codeOut').textContent);alert('Kode disalin!')};
+
+$('join').onclick=async()=>{
+  let n=$('joinName').value.trim(),c=$('joinCode').value.trim().toUpperCase();
+  if(!n||!c)return alert('Isi nama dan kode dulu ya.');
+  $('join').disabled=true;$('join').textContent='Mencari ruang...';
+  const {data,error}=await db.from('couple_rooms').select('data').eq('code',c).single();
+  $('join').disabled=false;$('join').textContent='Gabung dengan kode';
+  if(error||!data)return alert('Kode tidak ditemukan. Pastikan kode benar!');
+  currentData=data.data;
+  if(!currentData.members.includes(n)){
+    if(currentData.members.length>=2)return alert('Ruang ini sudah penuh (maksimal 2 anggota).');
+    currentData.members.push(n);
+    await db.from('couple_rooms').update({data:currentData}).eq('code',c);
+  }
+  enter(c,n);
+};
+
+$('refreshBtn').onclick=async()=>{
+  $('refreshBtn').textContent='⏳...';
+  await syncFromCloud();
+  $('refreshBtn').textContent='🔄 Segarkan';
+};
+
+$('leave').onclick=()=>{room=null;$('app').style.display='none';$('gate').classList.remove('hidden')};
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+  ['pap','mood','capsule','gallery'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  await syncFromCloud();
+});
+
 $('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{image=new Image();image.onload=()=>{let c=$('canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let s=Math.max(900/image.width,900/image.height),w=image.width*s,h=image.height*s;ctx.drawImage(image,(900-w)/2,(900-h)/2,w,h);strokes=[];redoStack=[];$('editorWrap').classList.remove('hidden')};image.src=r.result};r.readAsDataURL(f)};
 const canvas=$('canvas'),ctx=canvas.getContext('2d');let drawing=false,last=null;
 function redraw(){if(image){let s=Math.max(900/image.width,900/image.height),w=image.width*s,h=image.height*s;ctx.clearRect(0,0,900,900);ctx.drawImage(image,(900-w)/2,(900-h)/2,w,h)}strokes.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();if(s.sticker){ctx.font='76px sans-serif';ctx.fillText(s.sticker,s.points[0].x,s.points[0].y)}})}
@@ -90,12 +156,60 @@ canvas.onpointermove=e=>{if(!drawing)return;let p=point(e);strokes[strokes.lengt
 canvas.onpointerup=()=>drawing=false;
 document.querySelectorAll('[data-sticker]').forEach(b=>b.onclick=()=>{if(!image)return alert('Pilih foto dulu.');let s=prompt('Posisi stiker? Ketik: tengah / atas / bawah','atas');let y=s==='bawah'?760:s==='tengah'?450:150;strokes.push({sticker:b.dataset.sticker,points:[{x:450,y}]});redraw()});
 $('undo').onclick=()=>{strokes.pop();redraw()};$('clear').onclick=()=>{strokes=[];redraw()};
-$('savePap').onclick=()=>{if(!image)return;let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();let photo={id:Date.now(),by:currentUser,data:canvas.toDataURL('image/jpeg',.82),note,caption,date:new Date().toISOString(),capsule:false};roomData().photos.unshift(photo);persist();$('papMsg').textContent='PAP tersimpan di Galeri Kita ♡';$('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';render()};
+
+$('savePap').onclick=async()=>{
+  if(!image)return;
+  $('savePap').disabled=true;$('savePap').textContent='Mengirim...';
+  await syncFromCloud();
+  let note=$('photoNote').value.trim(),caption=$('photoCaption').value.trim();
+  let photo={id:Date.now(),by:currentUser,data:canvas.toDataURL('image/jpeg',.72),note,caption,date:new Date().toISOString(),capsule:false};
+  currentData.photos.unshift(photo);
+  await saveToCloud();
+  $('savePap').disabled=false;$('savePap').textContent='Simpan PAP ♡';
+  $('papMsg').textContent='PAP terkirim & tersimpan di Galeri Kita ♡';
+  $('photoInput').value='';$('editorWrap').classList.add('hidden');image=null;$('photoNote').value='';$('photoCaption').value='';
+  render();
+};
+
 moods.forEach(([e,t])=>{let b=document.createElement('button');b.className='mood light';b.textContent=e;b.title=t;b.onclick=()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('moodNote').dataset.choice=e+' '+t};$('moods').append(b)});
-$('saveMood').onclick=()=>{let v=$('moodNote').dataset.choice;if(!v)return alert('Pilih mood dulu ya.');roomData().moods.unshift({by:currentUser,mood:v,note:$('moodNote').value,date:new Date().toISOString()});persist();$('moodNote').value='';$('moodNote').dataset.choice='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));render()};
-$('saveAnniversary').onclick=()=>{roomData().anniversary=$('anniversaryDate').value;persist();alert('Tanggal anniversary disimpan ♡')};
-$('comfort').onclick=()=>{let ps=roomData().photos;let selected=ps.filter(p=>p.capsule);alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.')};
-function render(){if(!room)return;let d=roomData();$('anniversaryDate').value=d.anniversary||'';$('moodList').innerHTML=d.moods.slice(0,8).map(m=>`<div class="feeditem"><b>${esc(m.by)} · ${esc(m.mood)}</b><p>${esc(m.note||'')}</p><small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div>`).join('');$('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p><b>${esc(p.by)}</b> · ${new Date(p.date).toLocaleDateString('id-ID')}</p><p>${esc(p.note)} ${esc(p.caption)}</p><button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';$('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><b>${esc(p.by)}</b><p>${esc(p.note)} ${esc(p.caption)}</p></div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>'}
-function toggleCapsule(id){let p=roomData().photos.find(x=>x.id===id);p.capsule=!p.capsule;persist();render()}
+
+$('saveMood').onclick=async()=>{
+  let v=$('moodNote').dataset.choice;if(!v)return alert('Pilih mood dulu ya.');
+  $('saveMood').disabled=true;
+  await syncFromCloud();
+  currentData.moods.unshift({by:currentUser,mood:v,note:$('moodNote').value,date:new Date().toISOString()});
+  await saveToCloud();
+  $('saveMood').disabled=false;
+  $('moodNote').value='';$('moodNote').dataset.choice='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));
+  render();
+};
+
+$('saveAnniversary').onclick=async()=>{
+  await syncFromCloud();
+  currentData.anniversary=$('anniversaryDate').value;
+  await saveToCloud();
+  alert('Tanggal anniversary disimpan ♡');
+};
+
+$('comfort').onclick=()=>{
+  let selected=currentData.photos.filter(p=>p.capsule);
+  alert(selected.length?'Kenangan pilihan kalian: '+selected.length+' foto. Lihat di daftar kapsul di bawah.':'Belum ada foto di kapsul. Pilih PAP dari Galeri Kita terlebih dahulu.');
+};
+
+function render(){
+  if(!room)return;
+  let d=currentData;
+  $('anniversaryDate').value=d.anniversary||'';
+  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem"><b>${esc(m.by)} · ${esc(m.mood)}</b><p>${esc(m.note||'')}</p><small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div>`).join('');
+  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p><b>${esc(p.by)}</b> · ${new Date(p.date).toLocaleDateString('id-ID')}</p><p>${esc(p.note)} ${esc(p.caption)}</p><button class="secondary" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
+  $('capsuleList').innerHTML=d.photos.filter(p=>p.capsule).map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><b>${esc(p.by)}</b><p>${esc(p.note)} ${esc(p.caption)}</p></div>`).join('')||'<p class="muted">Belum ada kenangan pilihan.</p>';
+}
+
+async function toggleCapsule(id){
+  await syncFromCloud();
+  let p=currentData.photos.find(x=>x.id===id);
+  if(p){p.capsule=!p.capsule;await saveToCloud();render();}
+}
+
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script></body></html>
