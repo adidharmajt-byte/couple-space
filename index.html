@@ -374,13 +374,20 @@ function showAnniversaryModal(){
   let selected=currentData.photos.filter(p=>p.capsule);
   const letterHTML=`
     <div class="anniv-letter">
+      <div class="anniv-tape"></div>
       <div style="text-align:center">
-        <div style="font-size:12px;font-weight:900;color:#4aa3df;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>
+        <div class="anniv-badge">★ HAPPY ANNIVERSARY ★</div>
+        <div class="anniv-names">
+          AKU<br>
+          <span style="font-size:16px">❤️ & ❤️</span><br>
+          KAMU
+        </div>
       </div>
       <p class="anniv-msg">
         Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
-        Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
+        Semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
       </p>
+      <div class="anniv-sign">Forever Yours · Our Little Space 💌</div>
     </div>
   `;
   const photosHTML=selected.length ? selected.map(p=>`
@@ -396,7 +403,9 @@ function showAnniversaryModal(){
     </div>
   `).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
 
-  $('capsuleModalBody').innerHTML=letterHTML+photosHTML;
+  const replayBtn=`<button class="btn-celebrate" style="width:100%;margin-top:4px" onclick="launchShinchanConfetti()">🎉 Rayakan Lagi (Hujan Konfeti)</button>`;
+
+  $('capsuleModalBody').innerHTML=letterHTML+photosHTML+replayBtn;
   $('capsuleModal').classList.remove('hidden');
 }
 
