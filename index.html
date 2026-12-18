@@ -26,7 +26,7 @@ header{background:linear-gradient(135deg,#d93632,#f06435);color:white;padding:18
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
 header h1{margin:0;font-size:23px;letter-spacing:1px;text-shadow:2px 2px 0 #8f1b18}
 header p{margin:4px 0 0;color:#fff3c4;font-size:13px;font-weight:700}
-.mascot{width:54px;height:54px;flex-shrink:0;filter:drop-shadow(0 3px 0 #8f1b18)}
+.mascot{width:54px;height:54px;flex-shrink:0;object-fit:contain;border-radius:50%;filter:drop-shadow(0 3px 0 #8f1b18)}
 main{max-width:900px;margin:18px auto;padding:0 14px}
 .panel{background:rgba(255,255,255,.96);border-radius:22px;padding:18px;box-shadow:0 8px 24px #382b2414;border:3px solid #ffd84d;margin-bottom:16px}
 h2{font-size:19px;margin:0 0 10px;color:#b82521}.muted{color:var(--muted);font-size:13px}
@@ -47,7 +47,7 @@ button:disabled{opacity:.5}
 canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch-action:none;background:#fff}
 .mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
 .mood-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:#fff9df;border:2px solid #f5d65b;border-radius:16px;box-shadow:0 3px 0 #e0ba34;color:var(--ink);gap:4px}
-.mood-btn svg{width:46px;height:46px}.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
+.mood-btn img{width:46px;height:46px;object-fit:contain}.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
 .mood-btn.selected{background:#ffe484;border-color:#d93632;outline:2px solid #d93632;transform:scale(1.03)}
 .cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147}
 .welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
@@ -75,9 +75,9 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <body>
 <header>
   <div class="brand">
-    <svg class="mascot" viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><ellipse cx="32" cy="64" rx="16" ry="13" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><path d="M18 44 C18 18, 82 18, 82 44 C70 34, 30 34, 18 44 Z" fill="#2b2420"/><path d="M27 42 Q37 33 46 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><path d="M54 42 Q64 33 73 42" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="37" cy="52" r="2.5" fill="#2b2424"/><circle cx="63" cy="52" r="6" fill="#fff" stroke="#2b2424" stroke-width="3"/><circle cx="63" cy="52" r="2.5" fill="#2b2424"/><circle cx="26" cy="64" r="5" fill="#ff8a8a" opacity=".7"/><circle cx="72" cy="64" r="5" fill="#ff8a8a" opacity=".7"/><ellipse cx="52" cy="72" rx="7" ry="6" fill="#d93632" stroke="#382b24" stroke-width="3"/></svg>
+    <img class="mascot" src="icon1.png" alt="Shin-chan">
     <div><h1>★ OUR LITTLE SPACE ★</h1><p>Dunia kecil berdua ala Kasukabe! 🖍️🦖</p></div>
-    <svg class="mascot" viewBox="0 0 100 100"><ellipse cx="22" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(20 22 48)"/><ellipse cx="78" cy="48" rx="10" ry="16" fill="#fff" stroke="#382b24" stroke-width="4" transform="rotate(-20 78 48)"/><circle cx="50" cy="52" r="32" fill="#fff" stroke="#382b24" stroke-width="4"/><circle cx="39" cy="48" r="3.5" fill="#2b2424"/><circle cx="61" cy="48" r="3.5" fill="#2b2424"/><ellipse cx="50" cy="56" rx="4.5" ry="3.5" fill="#2b2424"/><path d="M43 63 Q50 69 57 63" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/><path d="M28 78 Q50 86 72 78" fill="none" stroke="#4aa3df" stroke-width="6" stroke-linecap="round"/></svg>
+    <img class="mascot" src="icon2.png" alt="Shiro">
   </div>
 </header>
 <main>
@@ -146,7 +146,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
   </div>
 </div>
 
-<footer>★ Dibuat dengan cinta dan sedikit keusilan ala Shin-chan ★ Our Little Space</footer>
+<footer>★ Dibuat dengan cinta untuk Lestina ★ Our Little Space</footer>
 <script>
 const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
@@ -155,25 +155,36 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let room=null, currentUser='', currentData={members:[],photos:[],moods:[],anniversary:'',capsules:[]}, image=null, strokes=[];
 
+const moodImgMap = {
+  happy: 'shinchan-moods/bahagia.png',
+  love: 'shinchan-moods/dimabuk-cinta.png',
+  miss: 'shinchan-moods/kangen.png',
+  needy: 'shinchan-moods/butuh-perhatian.png',
+  sad: 'shinchan-moods/sedih.png',
+  overthink: 'shinchan-moods/banyak-pikiran.png',
+  angry: 'shinchan-moods/kesal.png',
+  tired: 'shinchan-moods/lelah.png',
+  hug: 'shinchan-moods/butuh-pelukan.png',
+  fine: 'shinchan-moods/baik-baik-saja.png'
+};
+
 function shinFace(type){
-  const brow = type==='angry' ? 'M25 36 L45 45 M75 36 L55 45' :
-               type==='sad'||type==='needy'||type==='tired' ? 'M24 44 Q35 39 45 45 M76 44 Q65 39 55 45' :
-               'M25 41 Q35 31 45 41 M55 41 Q65 31 75 41';
-  const eyes = type==='love' ? '<text x="27" y="57" font-size="14">❤️</text><text x="56" y="57" font-size="14">❤️</text>' :
-               type==='happy' ? '<path d="M30 53 Q36 46 42 53 M58 53 Q64 46 70 53" fill="none" stroke="#2b2424" stroke-width="3.5" stroke-linecap="round"/>' :
-               type==='tired' ? '<path d="M29 53 L43 53 M57 53 L71 53" stroke="#2b2424" stroke-width="3.5" stroke-linecap="round"/>' :
-               type==='sad' ? '<circle cx="36" cy="52" r="5" fill="#fff" stroke="#2b2424" stroke-width="2.5"/><circle cx="36" cy="52" r="2" fill="#2b2424"/><circle cx="64" cy="52" r="5" fill="#fff" stroke="#2b2424" stroke-width="2.5"/><circle cx="64" cy="52" r="2" fill="#2b2424"/><path d="M31 58 Q29 67 32 72 M69 58 Q71 67 68 72" stroke="#4aa3df" stroke-width="3" fill="none"/>' :
-               '<circle cx="36" cy="52" r="5.5" fill="#fff" stroke="#2b2424" stroke-width="2.5"/><circle cx="36" cy="52" r="2.2" fill="#2b2424"/><circle cx="64" cy="52" r="5.5" fill="#fff" stroke="#2b2424" stroke-width="2.5"/><circle cx="64" cy="52" r="2.2" fill="#2b2424"/>';
-  const mouth = type==='happy'||type==='love' ? '<path d="M40 66 Q50 78 60 66 Z" fill="#d93632" stroke="#2b2424" stroke-width="2.5"/>' :
-                type==='miss'||type==='hug' ? '<circle cx="51" cy="70" r="5.5" fill="#d93632" stroke="#2b2424" stroke-width="2.5"/>' :
-                type==='sad'||type==='needy' ? '<path d="M41 74 Q51 65 61 74" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/>' :
-                type==='angry' ? '<path d="M40 73 L46 68 L51 73 L56 68 L62 73" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/>' :
-                type==='overthink' ? '<path d="M41 70 Q46 67 51 70 Q56 73 61 70" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/>' :
-                '<path d="M43 69 Q51 74 59 69" fill="none" stroke="#2b2424" stroke-width="3" stroke-linecap="round"/>';
-  const extra = type==='overthink' ? '<path d="M72 28 Q78 34 72 40" stroke="#4aa3df" stroke-width="2.5" fill="none"/>' : '';
-  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="35" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><ellipse cx="32" cy="64" rx="15" ry="12" fill="#ffdbbe" stroke="#382b24" stroke-width="4"/><path d="M18 44 C18 18, 82 18, 82 44 C70 34, 30 34, 18 44 Z" fill="#2b2420"/><path d="${brow}" fill="none" stroke="#2b2420" stroke-width="6.5" stroke-linecap="round"/>${eyes}<circle cx="26" cy="63" r="4.5" fill="#ff8a8a" opacity=".75"/><circle cx="73" cy="63" r="4.5" fill="#ff8a8a" opacity=".75"/>${mouth}${extra}</svg>`;
+  const src = moodImgMap[type] || moodImgMap.happy;
+  return `<img src="${src}" alt="${type}" style="width:100%;height:100%;object-fit:contain;display:block">`;
 }
-const moods=[['happy','😆','Bahagia'],['love','🥰','Dimabuk cinta'],['miss','😘','Kangen'],['needy','🥺','Butuh perhatian'],['sad','😔','Sedih'],['overthink','😣','Banyak pikiran'],['angry','😡','Kesal'],['tired','😴','Lelah'],['hug','🤗','Butuh pelukan'],['fine','❤️','Baik-baik saja']];
+
+const moods=[
+  ['happy','😆','Bahagia'],
+  ['love','🥰','Dimabuk cinta'],
+  ['miss','😘','Kangen'],
+  ['needy','🥺','Butuh perhatian'],
+  ['sad','😔','Sedih'],
+  ['overthink','😣','Banyak pikiran'],
+  ['angry','😡','Kesal'],
+  ['tired','😴','Lelah'],
+  ['hug','🤗','Butuh pelukan'],
+  ['fine','❤️','Baik-baik saja']
+];
 function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 
 async function syncFromCloud(){
@@ -306,7 +317,7 @@ function launchShinchanConfetti(){
       c.restore();
     });
     frames++;
-        if(frames<420)confettiAnim=requestAnimationFrame(draw);
+    if(frames<420)confettiAnim=requestAnimationFrame(draw);
     else cvs.remove();
   }
   draw();
@@ -319,7 +330,6 @@ function showAnniversaryModal(){
     <div class="anniv-letter">
       <div style="text-align:center">
         <div style="font-size:12px;font-weight:900;color:#4aa3df;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>
-        <div class="anniv-names">Adi Dharma Jaya Tirta<br>❤️ & ❤️<br>Lestina Greselin Limbong</div>
       </div>
       <p class="anniv-msg">
         Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
