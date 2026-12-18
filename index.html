@@ -13,82 +13,42 @@
 <style>
 /* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN (MERAH & BIRU MUDA) --- */
 #confettiCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;background:transparent!important;border:0!important;border-radius:0!important;z-index:9999!important}
-.anniv-letter{
-  background:repeating-linear-gradient(#ffffff 0px,#ffffff 25px,#eef7ff 26px);
-  border:3px solid #4aa3df;
-  border-radius:22px;
-  padding:22px 18px 18px;
-  position:relative;
-  box-shadow:0 10px 25px rgba(74,163,223,.25),inset 0 0 0 4px #ffd84d;
-  overflow:visible;
-}
-.anniv-letter::before{
-  content:"🖍️✨🦖";
-  position:absolute;
-  top:-14px;
-  right:16px;
-  background:linear-gradient(90deg,#d93632,#ef5147);
-  color:#fff;
-  font-size:12px;
-  padding:3px 12px;
-  border-radius:999px;
-  border:2px solid #ffd84d;
-  box-shadow:0 3px 6px rgba(0,0,0,.15);
-}
-.anniv-tape{
-  position:absolute;
-  top:-12px;
-  left:20px;
-  width:75px;
-  height:20px;
-  background:rgba(74,163,223,.65);
-  border-left:2px dashed #fff;
-  border-right:2px dashed #fff;
-  transform:rotate(-4deg);
-}
-.anniv-badge{
-  display:inline-block;
-  background:#fff2b2;
-  color:#d93632;
-  font-size:11px;
-  font-weight:900;
-  padding:4px 12px;
-  border-radius:999px;
-  border:2px dashed #d93632;
-  letter-spacing:1px;
-  margin-bottom:8px;
-}
-.anniv-names{
-  display:block;
-  background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%);
-  color:#fff;
-  font-weight:900;
-  font-size:14px;
-  padding:10px 14px;
-  border-radius:16px;
-  margin:4px 0 14px;
-  text-align:center;
-  line-height:1.45;
-  border:2px solid #ffd84d;
-  box-shadow:0 4px 0 #274963;
-}
-.anniv-msg{
-  font-size:13.5px;
-  line-height:1.85;
-  color:#382b24;
-  margin:0;
-  text-align:left;
-}
-.anniv-sign{
-.anniv-letter{background:repeating-linear-gradient(#ffffff 0px,#ffffff 25px,#eef7ff 26px);border:3px solid #4aa3df;border-radius:22px;padding:22px 18px 18px;position:relative;box-shadow:0 10px 25px rgba(74,163,223,.25),inset 0 0 0 4px #ffd84d;overflow:visible}
-.anniv-letter::before{content:"🖍️✨🦖";position:absolute;top:-14px;right:16px;background:linear-gradient(90deg,#d93632,#ef5147);color:#fff;font-size:12px;padding:3px 12px;border-radius:999px;border:2px solid #ffd84d;box-shadow:0 3px 6px rgba(0,0,0,.15)}
-.anniv-tape{position:absolute;top:-12px;left:20px;width:75px;height:20px;background:rgba(74,163,223,.65);border-left:2px dashed #fff;border-right:2px dashed #fff;transform:rotate(-4deg)}
-.anniv-badge{display:inline-block;background:#fff2b2;color:#d93632;font-size:11px;font-weight:900;padding:4px 12px;border-radius:999px;border:2px dashed #d93632;letter-spacing:1px;margin-bottom:8px}
-.anniv-names{display:block;background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%);color:#fff;font-weight:900;font-size:15px;padding:10px 14px;border-radius:16px;margin:4px 0 14px;text-align:center;line-height:1.45;border:2px solid #ffd84d;box-shadow:0 4px 0 #274963}
-.anniv-msg{font-size:13.5px;line-height:1.85;color:#382b24;margin:0;text-align:left}
-.anniv-sign{margin-top:12px;padding-top:8px;border-top:2px dashed #ffd84d;text-align:right;font-size:12.5px;font-weight:900;color:#4aa3df}
+.anniv-letter{background:linear-gradient(135deg,#fff5f5 0%,#eef8ff 100%);border:3px solid #4aa3df;border-radius:20px;padding:18px 16px;position:relative;box-shadow:0 8px 20px rgba(74,163,223,.22),inset 0 0 0 3px #ffd84d}
+.anniv-letter::before{content:"🖍️✨🦖";position:absolute;top:-13px;right:14px;background:#d93632;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #ffd84d}
+.anniv-names{display:inline-block;background:linear-gradient(90deg,#d93632,#4aa3df);color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:12px;margin:6px 0 10px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(56,43,36,.2)}
+.anniv-msg{font-size:13.5px;line-height:1.65;color:#382b24;margin:0;text-align:left}
 .btn-celebrate{background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%)!important;color:#fff!important;box-shadow:0 4px 0 #274963!important;animation:pulseBtn 1.5s infinite}
-
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+:root{--red:#d93632;--red2:#ef5147;--yellow:#ffd84d;--cream:#fff9df;--ink:#382b24;--muted:#7d6b61;--blue:#4aa3df;--green:#59b86c}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;color:var(--ink);background-color:#fff8dc;background-image:radial-gradient(circle at 20px 25px,#ef514728 7px,transparent 8px),radial-gradient(circle at 85px 75px,#4aa3df28 8px,transparent 9px),radial-gradient(circle at 130px 30px,#59b86c28 7px,transparent 8px),linear-gradient(45deg,#ffd84d22 25%,transparent 25%,transparent 75%,#ffd84d22 75%);background-size:160px 120px}
+header{background:linear-gradient(135deg,#d93632,#f06435);color:white;padding:18px 14px;text-align:center;border-bottom:6px solid #ffd84d;box-shadow:0 4px 12px #d9363230}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
+header h1{margin:0;font-size:23px;letter-spacing:1px;text-shadow:2px 2px 0 #8f1b18}
+header p{margin:4px 0 0;color:#fff3c4;font-size:13px;font-weight:700}
+.mascot{width:54px;height:54px;flex-shrink:0;object-fit:contain;border-radius:50%;filter:drop-shadow(0 3px 0 #8f1b18)}
+main{max-width:900px;margin:18px auto;padding:0 14px}
+.panel{background:rgba(255,255,255,.96);border-radius:22px;padding:18px;box-shadow:0 8px 24px #382b2414;border:3px solid #ffd84d;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 10px;color:#b82521}.muted{color:var(--muted);font-size:13px}
+input,textarea,select,button{font:inherit}
+input,textarea,select{width:100%;padding:12px;border:2px solid #f5d65b;border-radius:14px;background:#fffdf7;color:var(--ink);margin:6px 0 12px}
+button{border:0;border-radius:14px;padding:11px 15px;background:var(--red);color:white;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #961d1a;transition:transform .1s}
+button:active{transform:translateY(2px)}
+button.secondary{background:var(--yellow);color:#49351f;box-shadow:0 4px 0 #cca018}
+button.light{background:#e6f5ff;color:#274963;box-shadow:0 4px 0 #a9d4f2}
+button:disabled{opacity:.5}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tabs button{padding:11px 5px;font-size:13px;background:#fff2b2;color:#5c3d1e;box-shadow:0 3px 0 #d9b126}
+.tabs button.active{background:var(--red);color:white;box-shadow:0 3px 0 #961d1a}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--cream);border:2px solid #f5d65b;border-radius:18px;padding:14px}.card h3{margin:0 0 6px;color:#b82521}
+.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #ef5147;border-radius:16px;padding:12px;margin:10px 0;background:#fffef8}
+canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch-action:none;background:#fff}
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.mood-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:#fff9df;border:2px solid #f5d65b;border-radius:16px;box-shadow:0 3px 0 #e0ba34;color:var(--ink);gap:4px}
+.mood-btn img{width:46px;height:46px;object-fit:contain}.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
+.mood-btn.selected{background:#ffe484;border-color:#d93632;outline:2px solid #d93632;transform:scale(1.03)}
 .cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147}
 .welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
 #app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#d93632;margin:8px 0;background:#fff9df;padding:10px;border-radius:14px;border:2px dashed #d93632}
@@ -186,7 +146,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
   </div>
 </div>
 
-<footer>★ Dibuat dengan cinta untuk Lestina ★ Our Little Space</footer>
+<footer>★ Dibuat dengan penuh cinta untuk Lestina ★ Our Little Space</footer>
 <script>
 const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
@@ -364,13 +324,34 @@ function launchShinchanConfetti(){
 }
 
 function showAnniversaryModal(){
-function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected=currentData.photos.filter(p=>p.capsule);
-  const letterHTML='<div class="anniv-letter"><div class="anniv-tape"></div><div style="text-align:center"><div class="anniv-badge">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️</p><div class="anniv-sign">Forever Yours · Our Little Space 💌</div></div>';
-  const photosHTML=selected.length ? selected.map(p=>'<div class="polaroid-card"><div class="polaroid-tape"></div><img src="'+p.data+'" alt="Kenangan"><div class="polaroid-meta"><span class="cute-name">💌 '+esc(p.by)+'</span><small class="muted">📅 '+new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small></div>'+(p.note?'<div class="polaroid-note">“'+esc(p.note)+'”</div>':'')+(p.caption?'<div class="polaroid-caption">'+esc(p.caption)+'</div>':'')+'</div>').join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
-  const replayBtn='<button class="btn-celebrate" style="width:100%;margin-top:4px" onclick="launchShinchanConfetti()">🎉 Rayakan Lagi (Hujan Konfeti)</button>';
-  $('capsuleModalBody').innerHTML=letterHTML+photosHTML+replayBtn;
+  const letterHTML=`
+    <div class="anniv-letter">
+      <div style="text-align:center">
+        <div style="font-size:12px;font-weight:900;color:#4aa3df;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>
+        <div class="anniv-names">Adi Dharma Jaya Tirta<br>❤️ & ❤️<br>Lestina Greselin Limbong</div>
+      </div>
+      <p class="anniv-msg">
+        Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
+        Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
+      </p>
+    </div>
+  `;
+  const photosHTML=selected.length ? selected.map(p=>`
+    <div class="polaroid-card">
+      <div class="polaroid-tape"></div>
+      <img src="${p.data}" alt="Kenangan">
+      <div class="polaroid-meta">
+        <span class="cute-name">💌 ${esc(p.by)}</span>
+        <small class="muted">📅 ${new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small>
+      </div>
+      ${p.note?`<div class="polaroid-note">“${esc(p.note)}”</div>`:''}
+      ${p.caption?`<div class="polaroid-caption">${esc(p.caption)}</div>`:''}
+    </div>
+  `).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+
+  $('capsuleModalBody').innerHTML=letterHTML+photosHTML;
   $('capsuleModal').classList.remove('hidden');
 }
 
