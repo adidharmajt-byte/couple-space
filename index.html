@@ -80,20 +80,14 @@
   text-align:left;
 }
 .anniv-sign{
-  margin-top:12px;
-  padding-top:8px;
-  border-top:2px dashed #ffd84d;
-  text-align:right;
-  font-size:12.5px;
-  font-weight:900;
-  color:#4aa3df;
-}
-.btn-celebrate{
-  background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%)!important;
-  color:#fff!important;
-  box-shadow:0 4px 0 #274963!important;
-  animation:pulseBtn 1.5s infinite;
-}
+.anniv-letter{background:repeating-linear-gradient(#ffffff 0px,#ffffff 25px,#eef7ff 26px);border:3px solid #4aa3df;border-radius:22px;padding:22px 18px 18px;position:relative;box-shadow:0 10px 25px rgba(74,163,223,.25),inset 0 0 0 4px #ffd84d;overflow:visible}
+.anniv-letter::before{content:"🖍️✨🦖";position:absolute;top:-14px;right:16px;background:linear-gradient(90deg,#d93632,#ef5147);color:#fff;font-size:12px;padding:3px 12px;border-radius:999px;border:2px solid #ffd84d;box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.anniv-tape{position:absolute;top:-12px;left:20px;width:75px;height:20px;background:rgba(74,163,223,.65);border-left:2px dashed #fff;border-right:2px dashed #fff;transform:rotate(-4deg)}
+.anniv-badge{display:inline-block;background:#fff2b2;color:#d93632;font-size:11px;font-weight:900;padding:4px 12px;border-radius:999px;border:2px dashed #d93632;letter-spacing:1px;margin-bottom:8px}
+.anniv-names{display:block;background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%);color:#fff;font-weight:900;font-size:15px;padding:10px 14px;border-radius:16px;margin:4px 0 14px;text-align:center;line-height:1.45;border:2px solid #ffd84d;box-shadow:0 4px 0 #274963}
+.anniv-msg{font-size:13.5px;line-height:1.85;color:#382b24;margin:0;text-align:left}
+.anniv-sign{margin-top:12px;padding-top:8px;border-top:2px dashed #ffd84d;text-align:right;font-size:12.5px;font-weight:900;color:#4aa3df}
+.btn-celebrate{background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%)!important;color:#fff!important;box-shadow:0 4px 0 #274963!important;animation:pulseBtn 1.5s infinite}
 
 .cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147}
 .welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
@@ -370,41 +364,12 @@ function launchShinchanConfetti(){
 }
 
 function showAnniversaryModal(){
+function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected=currentData.photos.filter(p=>p.capsule);
-  const letterHTML=`
-    <div class="anniv-letter">
-      <div class="anniv-tape"></div>
-      <div style="text-align:center">
-        <div class="anniv-badge">★ HAPPY ANNIVERSARY ★</div>
-        <div class="anniv-names">
-          AKU<br>
-          <span style="font-size:16px">❤️ & ❤️</span><br>
-          KAMU
-        </div>
-      </div>
-      <p class="anniv-msg">
-        Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
-        Semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
-      </p>
-      <div class="anniv-sign">Forever Yours · Our Little Space 💌</div>
-    </div>
-  `;
-  const photosHTML=selected.length ? selected.map(p=>`
-    <div class="polaroid-card">
-      <div class="polaroid-tape"></div>
-      <img src="${p.data}" alt="Kenangan">
-      <div class="polaroid-meta">
-        <span class="cute-name">💌 ${esc(p.by)}</span>
-        <small class="muted">📅 ${new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small>
-      </div>
-      ${p.note?`<div class="polaroid-note">“${esc(p.note)}”</div>`:''}
-      ${p.caption?`<div class="polaroid-caption">${esc(p.caption)}</div>`:''}
-    </div>
-  `).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
-
-  const replayBtn=`<button class="btn-celebrate" style="width:100%;margin-top:4px" onclick="launchShinchanConfetti()">🎉 Rayakan Lagi (Hujan Konfeti)</button>`;
-
+  const letterHTML='<div class="anniv-letter"><div class="anniv-tape"></div><div style="text-align:center"><div class="anniv-badge">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️</p><div class="anniv-sign">Forever Yours · Our Little Space 💌</div></div>';
+  const photosHTML=selected.length ? selected.map(p=>'<div class="polaroid-card"><div class="polaroid-tape"></div><img src="'+p.data+'" alt="Kenangan"><div class="polaroid-meta"><span class="cute-name">💌 '+esc(p.by)+'</span><small class="muted">📅 '+new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small></div>'+(p.note?'<div class="polaroid-note">“'+esc(p.note)+'”</div>':'')+(p.caption?'<div class="polaroid-caption">'+esc(p.caption)+'</div>':'')+'</div>').join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+  const replayBtn='<button class="btn-celebrate" style="width:100%;margin-top:4px" onclick="launchShinchanConfetti()">🎉 Rayakan Lagi (Hujan Konfeti)</button>';
   $('capsuleModalBody').innerHTML=letterHTML+photosHTML+replayBtn;
   $('capsuleModal').classList.remove('hidden');
 }
