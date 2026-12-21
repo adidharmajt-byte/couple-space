@@ -1,190 +1,230 @@
+/* --- GOOGLE FONTS: BULAT LUCU & TULISAN TANGAN POLAROID --- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap');
+
 /* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN --- */
 #confettiCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;background:transparent!important;border:0!important;border-radius:0!important;z-index:9999!important}
-.anniv-letter{background:rgba(255,255,255,.94);border:3px solid #38bdf8;border-radius:22px;padding:20px 16px;position:relative;box-shadow:0 8px 24px rgba(56,189,248,.22),inset 0 0 0 3px #bae6fd}
-.anniv-letter::before{content:"🖍️✨🦖🤍";position:absolute;top:-13px;right:14px;background:#0284c7;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #bae6fd}
-.anniv-names{display:inline-block;background:linear-gradient(90deg,#0284c7,#38bdf8,#d93632);color:#fff;font-weight:900;font-size:14px;padding:6px 16px;border-radius:14px;margin:6px 0 12px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(3,105,161,.25);letter-spacing:1px}
-.anniv-msg{font-size:13.5px;line-height:1.65;color:#1e293b;margin:0;text-align:left}
-.btn-celebrate{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 50%,#ef4444 100%)!important;color:#fff!important;box-shadow:0 4px 0 #0369a1!important;animation:pulseBtn 1.5s infinite}
+.anniv-letter{background:#fffdf9;border:3px solid #38bdf8;border-radius:24px;padding:22px 18px;position:relative;box-shadow:0 10px 25px rgba(56,189,248,.22),inset 0 0 0 3px #e0f2fe}
+.anniv-letter::before{content:"🖍️✨🦖🤍";position:absolute;top:-14px;right:14px;background:#0284c7;color:#fff;font-size:12px;padding:3px 12px;border-radius:999px;border:2px solid #fff;box-shadow:0 3px 8px rgba(2,132,199,.25)}
+.anniv-names{display:inline-block;background:linear-gradient(90deg,#0284c7,#38bdf8,#fb7185);color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:14px;margin:6px 0 12px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(3,105,161,.25);letter-spacing:1px}
+.anniv-msg{font-family:'Patrick Hand',cursive;font-size:17px;line-height:1.55;color:#334155;margin:0;text-align:left}
+.btn-celebrate{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 50%,#fb7185 100%)!important;color:#fff!important;box-shadow:0 4px 0 #0369a1!important;animation:pulseBtn 1.5s infinite}
 @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 
-:root{--sky:#38bdf8;--sky-dark:#0284c7;--sky-soft:#e0f2fe;--red:#ef4444;--yellow:#facc15;--ink:#1e293b;--muted:#64748b}
+:root{
+  --sky:#38bdf8;
+  --sky-dark:#0284c7;
+  --sky-soft:#e0f2fe;
+  --pink-tape:rgba(251,113,133,.55);
+  --yellow-tape:rgba(250,204,21,.65);
+  --blue-tape:rgba(125,211,252,.65);
+  --paper:#fffdf9;
+  --ink:#1e293b;
+  --muted:#64748b;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+/* --- LATAR BELAKANG KERTAS SCRAPBOOK KOTAK-KOTAK PASTEL --- */
 body{
   margin:0;
-  padding-bottom:96px;
-  font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;
+  padding-bottom:104px;
+  font-family:'Fredoka',system-ui,-apple-system,sans-serif;
   color:var(--ink);
-  background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 45%,#f8fafc 100%);
+  background-color:#f0f9ff;
+  background-image:
+    linear-gradient(rgba(125,211,252,.28) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(125,211,252,.28) 1.5px, transparent 1.5px);
+  background-size:24px 24px;
   background-attachment:fixed;
   min-height:100vh;
 }
+
+/* --- HEADER ALA BANNER STIKER LUCU --- */
 header{
   background:linear-gradient(135deg,#38bdf8 0%,#7dd3fc 100%);
   color:#ffffff;
-  padding:16px 14px;
+  padding:16px 14px 20px;
   text-align:center;
-  border-bottom:5px solid rgba(255,255,255,.85);
-  box-shadow:0 6px 20px rgba(2,132,199,.18);
+  border-bottom:4px dashed #ffffff;
+  border-radius:0 0 28px 28px;
+  box-shadow:0 8px 20px rgba(2,132,199,.18);
+  position:relative;
 }
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
-header h1{margin:0;font-size:21px;letter-spacing:1px;text-shadow:2px 2px 0 #0369a1}
-header p{margin:4px 0 0;color:#f0f9ff;font-size:12.5px;font-weight:700;text-shadow:1px 1px 0 rgba(3,105,161,.5)}
-.mascot{width:54px;height:54px;flex-shrink:0;object-fit:contain;background:transparent;filter:drop-shadow(0 4px 6px rgba(3,105,161,.25))}
-main{max-width:900px;margin:16px auto;padding:0 14px}
+header h1{margin:0;font-size:21px;font-weight:700;letter-spacing:1.2px;text-shadow:0 3px 0 #0369a1}
+header p{margin:5px 0 0;display:inline-block;background:rgba(255,255,255,.28);padding:2px 12px;border-radius:999px;color:#ffffff;font-size:12.5px;font-weight:600}
+.mascot{width:56px;height:56px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(3,105,161,.25));animation:floatMascot 3s ease-in-out infinite}
+@keyframes floatMascot{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+
+main{max-width:720px;margin:18px auto;padding:0 14px}
+
+/* --- PANEL UTAMA SEPERTI KERTAS JURNAL --- */
 .panel{
-  background:rgba(255,255,255,.76);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-radius:24px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:28px;
   padding:18px;
-  box-shadow:0 8px 30px rgba(2,132,199,.1);
-  border:2px solid rgba(255,255,255,.9);
-  margin-bottom:16px;
+  box-shadow:0 10px 25px rgba(2,132,199,.1), 0 4px 0 #bae6fd;
+  border:3px solid #ffffff;
+  margin-bottom:18px;
+  position:relative;
 }
-h2{font-size:18.5px;margin:0 0 8px;color:#0369a1}.muted{color:var(--muted);font-size:13px}
+h2{font-size:19px;font-weight:700;margin:0 0 6px;color:#0284c7;display:flex;align-items:center;gap:6px}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}
+
 input,textarea,select,button{font:inherit}
 input,textarea,select{
-  width:100%;padding:14px;
-  border:2px solid #bae6fd;
-  border-radius:16px;
-  background:rgba(255,255,255,.9);
+  width:100%;padding:13px 15px;
+  border:2.5px solid #bae6fd;
+  border-radius:18px;
+  background:#ffffff;
   color:var(--ink);
   margin:6px 0 12px;
-  font-size:15px;
+  font-size:14.5px;
+  transition:all .2s ease;
 }
-input:focus,textarea:focus{outline:none;border-color:#0284c7;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.2)}
 
-/* --- TOMBOL EMPUK & NYAMAN JEMPOL (MIN 50PX) --- */
+/* --- TOMBOL SQUISHY EMPUK --- */
 button{
-  border:0;border-radius:16px;
-  padding:14px 18px;
-  min-height:50px;
-  background:var(--sky-dark);color:white;font-weight:800;font-size:14.5px;
-  cursor:pointer;box-shadow:0 4px 0 #075985;
-  transition:transform .1s ease, box-shadow .1s ease;
+  border:0;border-radius:999px;
+  padding:13px 20px;
+  min-height:48px;
+  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  color:white;font-weight:700;font-size:14.5px;
+  cursor:pointer;
+  box-shadow:0 4px 0 #0369a1, 0 6px 14px rgba(2,132,199,.25);
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s ease;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #075985}
-button.secondary{background:#fef08a;color:#713f12;box-shadow:0 4px 0 #ca8a04}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0369a1}
+button.secondary{background:linear-gradient(180deg,#fef08a 0%,#facc15 100%);color:#713f12;box-shadow:0 4px 0 #ca8a04, 0 6px 14px rgba(202,138,4,.2)}
 button.secondary:active{box-shadow:0 1px 0 #ca8a04}
-button.light{background:rgba(255,255,255,.9);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
+button.light{background:#ffffff;color:#0284c7;border:2px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
 button.light:active{box-shadow:0 1px 0 #bae6fd}
-button:disabled{opacity:.5;pointer-events:none}
+button:disabled{opacity:.55;pointer-events:none}
 
 #create, #join, #saveMood, #copyCode{width:100%;margin-top:4px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:110px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:110px}
 
-/* --- BOTTOM NAVIGATION BAR MELAYANG UNTUK JEMPOL --- */
+/* --- BOTTOM NAVIGATION BAR KAPSUL GEMAS --- */
 .tabs{
-  position:fixed;
-  bottom:10px;
-  left:12px;
-  right:12px;
-  max-width:600px;
-  margin:0 auto;
-  z-index:900;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:6px;
-  padding:8px;
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:2px solid #ffffff;
-  border-radius:24px;
-  box-shadow:0 10px 30px rgba(2,132,199,.25), 0 0 0 1px #bae6fd;
+  position:fixed;bottom:12px;left:14px;right:14px;max-width:540px;margin:0 auto;z-index:900;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:3px solid #ffffff;border-radius:999px;
+  box-shadow:0 10px 28px rgba(2,132,199,.24), 0 0 0 2px #bae6fd;
 }
-.tabs button{
-  flex-direction:column;
-  min-height:58px;
-  padding:6px 4px;
-  font-size:11px;
-  line-height:1.2;
-  gap:3px;
-  border-radius:16px;
-  background:transparent;
-  color:#0369a1;
-  border:0;
-  box-shadow:none;
-}
-.tabs button .tab-ico{font-size:20px;line-height:1}
-.tabs button.active{
-  background:linear-gradient(135deg,#0284c7,#38bdf8);
-  color:#ffffff;
-  box-shadow:0 4px 12px rgba(2,132,199,.35);
-  transform:translateY(-2px);
-}
+.tabs button{flex-direction:column;min-height:54px;padding:6px 4px;font-size:11px;line-height:1.1;gap:3px;border-radius:999px;background:transparent;color:#0369a1;border:0;box-shadow:none}
+.tabs button .tab-ico{font-size:20px;line-height:1;transition:transform .2s}
+.tabs button.active{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#ffffff;box-shadow:0 4px 12px rgba(2,132,199,.35);transform:translateY(-2px)}
+.tabs button.active .tab-ico{transform:scale(1.15)}
 
-.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:rgba(255,255,255,.72);border:2px solid #bae6fd;border-radius:20px;padding:16px}.card h3{margin:0 0 8px;color:#0284c7}
-.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #7dd3fc;border-radius:20px;padding:14px;margin:12px 0;background:rgba(255,255,255,.82)}
-canvas{width:100%;height:auto;border:2px dashed #38bdf8;border-radius:16px;touch-action:none;background:#fff}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fffdf9;border:2.5px dashed #7dd3fc;border-radius:22px;padding:16px}
+.card h3{margin:0 0 8px;color:#0284c7;font-size:16px}
+canvas{width:100%;height:auto;border:3px dashed #38bdf8;border-radius:20px;touch-action:none;background:#fff;box-shadow:0 6px 16px rgba(2,132,199,.1)}
 
-/* --- STIKER MOOD SHIN-CHAN TANPA KOTAK LATAR BELAKANG --- */
-.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+/* --- GALERI KITA: KONSEP POLAROID SCRAPBOOK ASLI --- */
+#galleryList{display:flex;flex-direction:column;gap:26px;padding:12px 4px 8px}
+.feeditem{
+  background:#ffffff;
+  padding:14px 14px 22px;
+  border-radius:12px;
+  border:2px solid #e0f2fe;
+  box-shadow:0 12px 24px rgba(15,23,42,.1), 0 3px 0 #bae6fd;
+  position:relative;
+  margin:4px auto;
+  width:100%;
+  max-width:440px;
+  transform:rotate(-1.3deg);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.feeditem:nth-child(even){transform:rotate(1.3deg)}
+.feeditem:hover{transform:rotate(0deg) scale(1.015);z-index:2}
+
+/* Selotip Washi Tape di Atas Setiap Foto Polaroid Galeri */
+.feeditem::before{
+  content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:105px;height:24px;background:var(--blue-tape);
+  border-left:2px dashed rgba(2,132,199,.45);border-right:2px dashed rgba(2,132,199,.45);
+  box-shadow:0 2px 5px rgba(0,0,0,.08);z-index:3;
+}
+.feeditem:nth-child(2n)::before{background:var(--pink-tape);border-color:rgba(225,29,72,.35);transform:translateX(-50%) rotate(2.5deg)}
+.feeditem:nth-child(3n)::before{background:var(--yellow-tape);border-color:rgba(202,138,4,.35);transform:translateX(-50%) rotate(-1.5deg)}
+
+.photo{width:100%;border-radius:6px;display:block;border:1.5px solid #f1f5f9;margin:8px 0 10px;background:#f8fafc}
+.feeditem p, .feeditem .muted{font-family:'Patrick Hand',cursive;font-size:17px;color:#334155;margin:4px 0;line-height:1.4}
+
+/* --- STIKER MOOD SHIN-CHAN --- */
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
 .mood-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:10px 4px;
-  min-height:84px;
-  background:rgba(255,255,255,.5);
-  border:2px solid transparent;
-  border-radius:18px;
-  box-shadow:none;
-  color:var(--ink);
-  gap:5px;
-  transition:all .15s ease;
+  padding:8px 4px;min-height:86px;background:#ffffff;border:2px solid #e0f2fe;
+  border-radius:20px;box-shadow:0 3px 0 #e0f2fe;color:var(--ink);gap:4px;
+  transition:all .18s cubic-bezier(.34,1.56,.64,1);
 }
-.mood-btn img{width:54px;height:54px;object-fit:contain;background:transparent;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
-.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center;color:#0369a1}
-.mood-btn.selected{
-  background:rgba(255,255,255,.95);
-  border-color:#38bdf8;
-  box-shadow:0 4px 12px rgba(56,189,248,.28);
-  transform:scale(1.05);
-}
+.mood-btn img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.1))}
+.mood-btn span{font-size:11px;font-weight:700;line-height:1.15;text-align:center;color:#0369a1}
+.mood-btn.selected{background:#f0f9ff;border-color:#38bdf8;box-shadow:0 5px 0 #38bdf8, 0 8px 16px rgba(56,189,248,.28);transform:translateY(-3px) scale(1.04)}
+#moodList .feeditem{transform:none!important;max-width:100%;padding:12px 14px;border-radius:20px;margin:10px 0}
+#moodList .feeditem::before{display:none}
 
-.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:2px solid #38bdf8;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #7dd3fc}
-.welcome-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.9);border:2px dashed #0284c7;color:#0284c7;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
-#app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#0284c7;margin:8px 0;background:rgba(255,255,255,.85);padding:12px;border-radius:16px;border:2px dashed #38bdf8}
-footer{text-align:center;color:#0369a1;font-size:12px;padding:16px 20px 24px;font-weight:700}
+.cute-name{display:inline-flex;align-items:center;gap:4px;background:#e0f2fe;color:#0369a1;border:2px solid #7dd3fc;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#ffffff;border:2px dashed #38bdf8;color:#0284c7;padding:3px 12px;border-radius:999px;font-size:15px;font-weight:700}
+#app{display:none}
+.code{font-size:26px;letter-spacing:4px;font-weight:700;text-align:center;color:#0284c7;margin:8px 0;background:#ffffff;padding:12px;border-radius:18px;border:2.5px dashed #38bdf8}
+footer{text-align:center;color:#0284c7;font-size:12.5px;padding:14px 20px 26px;font-weight:600}
 
-.capsule-modal{position:fixed;inset:0;background:rgba(15,23,42,.75);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
-.capsule-box{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border:4px solid #ffffff;border-radius:26px;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 4px #38bdf8;overflow:hidden}
-.capsule-head{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid rgba(255,255,255,.8)}
-.capsule-head h3{margin:0;font-size:18px;text-shadow:1px 1px 0 #075985}
-.capsule-close{background:#ffffff;color:#0284c7;border-radius:999px;padding:6px 14px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #bae6fd}
-.capsule-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
-.polaroid-card{background:#ffffff;padding:12px 12px 18px;border-radius:10px;box-shadow:0 8px 20px rgba(2,132,199,.16);border:2px solid #bae6fd;position:relative;transform:rotate(-1.2deg);transition:transform .2s}
-.polaroid-card:nth-child(even){transform:rotate(1.2deg)}
+/* --- MODAL KAPSUL KENANGAN POLAROID --- */
+.capsule-modal{position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
+.capsule-box{background:#f0f9ff;background-image:radial-gradient(#bae6fd 1.5px, transparent 1.5px);background-size:16px 16px;border:4px solid #ffffff;border-radius:28px;width:100%;max-width:480px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 4px #38bdf8;overflow:hidden}
+.capsule-head{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px dashed rgba(255,255,255,.85)}
+.capsule-head h3{margin:0;font-size:18px;text-shadow:0 2px 0 #075985}
+.capsule-close{background:#ffffff;color:#0284c7;border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;box-shadow:0 3px 0 #bae6fd}
+.capsule-body{padding:20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+
+.polaroid-card{background:#ffffff;padding:12px 12px 20px;border-radius:10px;box-shadow:0 10px 22px rgba(2,132,199,.18);border:2px solid #e0f2fe;position:relative;transform:rotate(-1.5deg);transition:transform .2s}
+.polaroid-card:nth-child(even){transform:rotate(1.5deg)}
 .polaroid-card:hover{transform:rotate(0deg) scale(1.01)}
-.polaroid-tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(125,211,252,.75);border-left:2px dashed #0284c7;border-right:2px dashed #0284c7;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.polaroid-tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:95px;height:22px;background:var(--pink-tape);border-left:2px dashed rgba(225,29,72,.4);border-right:2px dashed rgba(225,29,72,.4);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .polaroid-card img{width:100%;border-radius:6px;display:block;border:1px solid #e0f2fe}
 .polaroid-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.polaroid-note{font-size:17px;font-weight:900;color:#0284c7;margin:8px 0 4px;text-align:center}
-.polaroid-caption{background:#f0f9ff;border-left:4px solid #38bdf8;padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#1e293b;font-style:italic}
-.capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.polaroid-note{font-family:'Patrick Hand',cursive;font-size:21px;font-weight:700;color:#0284c7;margin:8px 0 4px;text-align:center}
+.polaroid-caption{font-family:'Patrick Hand',cursive;background:#f0f9ff;border-left:4px solid #38bdf8;padding:8px 12px;border-radius:10px;font-size:16px;line-height:1.45;margin:6px 0 0;color:#1e293b}
+.capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:2px solid #7dd3fc;font-weight:700;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-@media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}header h1{font-size:19px}}
 
-/* Kartu Profil Sosmed Berdua */
-.couple-profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.profile-card { background: rgba(255,255,255,0.92); border: 2px solid #bae6fd; border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; transition: transform 0.2s; }
-.profile-card.me { border-color: #38bdf8; background: #f0f9ff; }
-.profile-av-wrap { position: relative; width: 66px; height: 66px; margin-bottom: 6px; }
-.profile-av { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8; box-shadow: 0 4px 10px rgba(2,132,199,0.2); background: #fff; }
-.profile-mood-badge { position: absolute; bottom: -2px; right: -4px; width: 28px; height: 28px; background: #fff; border-radius: 50%; border: 2px solid #bae6fd; padding: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
-.profile-name { font-weight: 800; font-size: 14px; color: #0369a1; display: flex; align-items: center; gap: 4px; justify-content: center; }
-.profile-tag { font-size: 10px; background: #0284c7; color: #fff; padding: 1px 6px; border-radius: 99px; }
-.profile-bio { font-size: 11px; color: #64748b; margin-top: 2px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.profile-status { font-size: 11px; font-weight: 700; color: #0284c7; margin-top: 5px; background: #fff; padding: 3px 9px; border-radius: 10px; border: 1px dashed #7dd3fc; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.edit-profile-btn { margin-top: 7px; padding: 4px 10px !important; font-size: 11px !important; border-radius: 99px !important; background: #e0f2fe !important; color: #0369a1 !important; border: 1px solid #7dd3fc !important; box-shadow: none !important; }
+/* --- KARTU PROFIL SOSMED BERDUA ALA ID CARD STIKER --- */
+.couple-profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.profile-card{background:#ffffff;border:2.5px solid #bae6fd;border-radius:24px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;box-shadow:0 6px 0 #e0f2fe, 0 8px 16px rgba(2,132,199,.08);transition:transform .2s}
+.profile-card::before{content:"🤍";position:absolute;top:8px;left:10px;font-size:12px;opacity:.75}
+.profile-card.me{border-color:#38bdf8;background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);box-shadow:0 6px 0 #bae6fd, 0 8px 18px rgba(56,189,248,.16)}
+.profile-card.me::before{content:"✨"}
+.profile-av-wrap{position:relative;width:70px;height:70px;margin-bottom:8px}
+.profile-av{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3.5px solid #ffffff;box-shadow:0 0 0 3px #38bdf8, 0 6px 12px rgba(2,132,199,.22);background:#fff}
+.profile-mood-badge{position:absolute;bottom:-3px;right:-5px;width:30px;height:30px;background:#ffffff;border-radius:50%;border:2px solid #38bdf8;padding:2px;box-shadow:0 3px 6px rgba(0,0,0,.14)}
+.profile-name{font-weight:700;font-size:14.5px;color:#0369a1;display:flex;align-items:center;gap:4px;justify-content:center}
+.profile-tag{font-size:10px;background:#fb7185;color:#fff;padding:2px 7px;border-radius:99px;font-weight:700}
+.profile-bio{font-family:'Patrick Hand',cursive;font-size:14.5px;color:#64748b;margin-top:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-status{font-size:11.5px;font-weight:600;color:#0284c7;margin-top:6px;background:#ffffff;padding:4px 10px;border-radius:999px;border:1.5px dashed #7dd3fc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edit-profile-btn{margin-top:8px;padding:4px 12px!important;min-height:30px!important;font-size:11.5px!important;border-radius:99px!important;background:#e0f2fe!important;color:#0284c7!important;border:1.5px solid #7dd3fc!important;box-shadow:0 2px 0 #bae6fd!important}
 
 /* Pilihan Avatar di Modal */
-.avatar-picker { display: flex; gap: 10px; margin: 8px 0; }
-.av-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 14px; border: 2px solid #bae6fd; background: #fff; color: #0369a1; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: none; }
-.av-opt img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #e0f2fe; }
-.av-opt.selected { border-color: #0284c7; background: #e0f2fe; }
+.avatar-picker{display:flex;gap:10px;margin:8px 0}
+.av-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;border:2.5px solid #bae6fd;background:#fff;color:#0369a1;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #e0f2fe}
+.av-opt img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #e0f2fe}
+.av-opt.selected{border-color:#0284c7;background:#e0f2fe;box-shadow:0 3px 0 #7dd3fc}
 
 /* Avatar kecil di Feed Galeri & Mood */
-.feed-author { display: flex; align-items: center; gap: 8px; }
-.feed-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; flex-shrink: 0; background: #fff; }
+.feed-author{display:flex;align-items:center;gap:8px}
+.feed-av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8;flex-shrink:0;background:#fff}
+
+@media(max-width:600px){
+  .mood-grid{grid-template-columns:repeat(3,1fr)}
+  header h1{font-size:19px}
+  .feeditem{max-width:96%}
+}
