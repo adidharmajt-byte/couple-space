@@ -283,6 +283,7 @@ async function deletePhoto(id){
   await saveToCloud();
   render();
 }
+
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 /* --- AUTO-LOGIN & REALTIME UPDATE DI LAYAR --- */
@@ -317,27 +318,26 @@ $('leave').onclick = () => {
   if (realtimeChannel) db.removeChannel(realtimeChannel);
   room = null;
   $('app').style.display = 'none';
-  room = null;
-  $('app').style.display = 'none';
-Gunakan kode dengan hati-hati.
-$('gate').classList.remove('hidden');
+  $('gate').classList.remove('hidden');
 };
+
 document.addEventListener('visibilitychange', async () => {
-if (document.visibilityState === 'visible' && room) {
-await syncFromCloud();
-startRealtimeListener();
-}
+  if (document.visibilityState === 'visible' && room) {
+    await syncFromCloud();
+    startRealtimeListener();
+  }
 });
+
 (async function autoLoginSavedRoom() {
-try {
-const saved = JSON.parse(localStorage.getItem('ols_saved_room') || 'null');
-if (saved && saved.code && saved.name) {
-$('gateMsg').textContent = 'Status: Memasuki ruang ' + saved.code + '... ✨';
-const { data, error } = await db.from('couple_rooms').select('data').eq('code', saved.code).single();
-if (!error && data && data.data) {
-currentData = data.data;
-enter(saved.code, saved.name);
-}
-}
-} catch (e) {}
+  try {
+    const saved = JSON.parse(localStorage.getItem('ols_saved_room') || 'null');
+    if (saved && saved.code && saved.name) {
+      $('gateMsg').textContent = 'Status: Memasuki ruang ' + saved.code + '... ✨';
+      const { data, error } = await db.from('couple_rooms').select('data').eq('code', saved.code).single();
+      if (!error && data && data.data) {
+        currentData = data.data;
+        enter(saved.code, saved.name);
+      }
+    }
+  } catch (e) {}
 })();
