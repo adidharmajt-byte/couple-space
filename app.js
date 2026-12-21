@@ -276,11 +276,11 @@ function openMadingAlbum(){
   ).join('') : '<p style="grid-column:1/-1;text-align:center;color:#78350f;background:rgba(255,255,255,.85);padding:16px;border-radius:16px">Belum ada foto yang dimasukkan ke dalam kapsul kenangan 💕</p>';
 
   board.innerHTML = '<div class="mading-topbar">'
-    + '<h3>📌 Mading Kenangan Kita (' + selected.length + ')</h3>'
+    + '<h3>📌 Album Kita (' + selected.length + ')</h3>'
     + '<button type="button" class="capsule-close" onclick="document.getElementById(\'madingFullModal\').remove()">✕ Kembali</button>'
     + '</div>'
     + '<div class="mading-scroll">'
-    + '<p style="text-align:center;font-size:12px;font-weight:700;color:#78350f;margin:0 0 14px">✨ Ketuk foto di mading untuk melihat tanggal & pesan ✨</p>'
+    + '<p style="text-align:center;font-size:12px;font-weight:700;color:#78350f;margin:0 0 14px">✨ Ketuk foto untuk melihat tanggal & pesan ✨</p>'
     + '<div class="mading-wall">' + cardsHTML + '</div>'
     + '</div>';
   document.body.appendChild(board);
