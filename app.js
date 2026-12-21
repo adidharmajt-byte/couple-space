@@ -1,3 +1,7 @@
+window.onerror = function(msg, url, line) {
+  alert("ERROR JS baris " + line + ": " + msg);
+};
+
 const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
 
