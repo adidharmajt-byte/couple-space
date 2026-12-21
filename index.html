@@ -180,7 +180,19 @@ footer{text-align:center;color:#0369a1;font-size:12px;padding:16px 20px 24px;fon
 .capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}header h1{font-size:19px}}
-</style></head>
+</style>
+<script src="https://onesignal.com" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "9a5a3264-a162-4a42-a396-10495ceb96b6",
+      safari_web_id: "web.onesignal.auto.424123c9-df63-4140-aac8-764c37d1fc19",
+      notifyButton: { enable: true },
+    });
+  });
+</script>
+</head>
 
 <body>
 <header>
@@ -317,6 +329,10 @@ function enter(c,n){
   room=c;currentUser=n;$('gate').classList.add('hidden');$('app').style.display='block';
   $('welcome').innerHTML='<span>Hai,</span><span class="welcome-pill">🖍️ ' + esc(n) + '</span><span>💕</span>';
   $('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function(OneSignal) {
+   OneSignal.User.addTags({ room: c, user: n });
+});
 }
 $('create').onclick=async()=>{
   let n=$('creator').value.trim();if(!n)return alert('Isi nama panggilan dulu ya.');
