@@ -370,7 +370,6 @@ async function deletePhoto(id){
 }
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
 let realtimeChannel = null;
 function startRealtimeListener() {
   if (!room) return;
