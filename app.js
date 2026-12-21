@@ -261,8 +261,6 @@ function zoomCapsulePhoto(id){
 }
 
 function showAnniversaryModal(){
-
-function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected = currentData.photos.filter(p=>p.capsule);
   const letterHTML='<div class="anniv-letter"><div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p></div>';
@@ -392,7 +390,7 @@ async function deletePhoto(id){
   await saveToCloud();render();
 }
 
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 let realtimeChannel = null;
 function startRealtimeListener() {
