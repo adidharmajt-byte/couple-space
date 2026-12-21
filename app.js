@@ -261,38 +261,44 @@ function zoomCapsulePhoto(id){
 }
 
 function showAnniversaryModal(){
+
+function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected = currentData.photos.filter(p=>p.capsule);
   const letterHTML='<div class="anniv-letter"><div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p></div>';
   
-  const themes = [
-    { cls: 'style-corkboard', label: '🪵 Papan Kenangan' },
-    { cls: 'style-filmstamp', label: '🎞️ Klise & Prangko' },
-    { cls: 'style-tornpaper', label: '✂️ Jurnal Kasukabe' }
+  const boards = [
+    { cls: 'mading-cork', title: '📌 MADING KENANGAN KITA #1' },
+    { cls: 'mading-sky', title: '📌 MADING KASUKABE #2' },
+    { cls: 'mading-cream', title: '📌 MADING CERITA BERDUA #3' }
   ];
 
-  let clustersHTML = '';
+  let boardsHTML = '';
   if(selected.length){
-    clustersHTML += '<p class="muted" style="text-align:center;margin:0;font-size:12px">✨ Ketuk foto di dalam bingkai untuk memperbesar & baca pesan ✨</p>';
-    for(let i = 0; i < selected.length; i += 3){
-      const group = selected.slice(i, i + 3);
-      const theme = themes[Math.floor(i / 3) % themes.length];
-      const photosMarkup = group.map(p =>
-        '<div class="scrap-photo" onclick="zoomCapsulePhoto(' + p.id + ')">'
+    for(let i = 0; i < selected.length; i += 4){
+      const group = selected.slice(i, i + 4);
+      const boardIndex = Math.floor(i / 4);
+      const board = boards[boardIndex % boards.length];
+      const boardTitle = board.title.replace(/#\d+/, '#' + (boardIndex + 1));
+      const itemsMarkup = group.map(p =>
+        '<div class="mading-item">'
+        + '<span class="mading-pin"></span>'
         + '<img src="' + p.data + '" alt="Kenangan">'
-        + '<div class="scrap-mini-cap">' + esc(p.note || p.by) + '</div>'
+        + (p.note ? '<div class="mading-note">“' + esc(p.note) + '”</div>' : '')
+        + (p.caption ? '<div class="mading-cap">' + esc(p.caption) + '</div>' : '')
+        + '<span class="mading-date">💌 ' + esc(p.by) + ' · ' + new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'short'}) + '</span>'
         + '</div>'
       ).join('');
-      clustersHTML += '<div class="scrap-cluster ' + theme.cls + '">'
-        + '<span class="scrap-cluster-label">' + theme.label + '</span>'
-        + '<div class="scrap-stack count-' + group.length + '">' + photosMarkup + '</div>'
+      boardsHTML += '<div class="mading-board ' + board.cls + '">'
+        + '<div class="mading-title">' + boardTitle + '</div>'
+        + '<div class="mading-grid count-' + group.length + '">' + itemsMarkup + '</div>'
         + '</div>';
     }
   } else {
-    clustersHTML = '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+    boardsHTML = '<p class="muted" style="text-align:center">Belum ada foto yang dipin di mading kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
   }
 
-  $('capsuleModalBody').innerHTML = letterHTML + clustersHTML;
+  $('capsuleModalBody').innerHTML = letterHTML + boardsHTML;
   $('capsuleModal').classList.remove('hidden');
 }
 
