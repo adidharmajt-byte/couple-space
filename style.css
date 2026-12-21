@@ -165,3 +165,26 @@ footer{text-align:center;color:#0369a1;font-size:12px;padding:16px 20px 24px;fon
 .capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}header h1{font-size:19px}}
+
+/* Kartu Profil Sosmed Berdua */
+.couple-profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.profile-card { background: rgba(255,255,255,0.92); border: 2px solid #bae6fd; border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; transition: transform 0.2s; }
+.profile-card.me { border-color: #38bdf8; background: #f0f9ff; }
+.profile-av-wrap { position: relative; width: 66px; height: 66px; margin-bottom: 6px; }
+.profile-av { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8; box-shadow: 0 4px 10px rgba(2,132,199,0.2); background: #fff; }
+.profile-mood-badge { position: absolute; bottom: -2px; right: -4px; width: 28px; height: 28px; background: #fff; border-radius: 50%; border: 2px solid #bae6fd; padding: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
+.profile-name { font-weight: 800; font-size: 14px; color: #0369a1; display: flex; align-items: center; gap: 4px; justify-content: center; }
+.profile-tag { font-size: 10px; background: #0284c7; color: #fff; padding: 1px 6px; border-radius: 99px; }
+.profile-bio { font-size: 11px; color: #64748b; margin-top: 2px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-status { font-size: 11px; font-weight: 700; color: #0284c7; margin-top: 5px; background: #fff; padding: 3px 9px; border-radius: 10px; border: 1px dashed #7dd3fc; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edit-profile-btn { margin-top: 7px; padding: 4px 10px !important; font-size: 11px !important; border-radius: 99px !important; background: #e0f2fe !important; color: #0369a1 !important; border: 1px solid #7dd3fc !important; box-shadow: none !important; }
+
+/* Pilihan Avatar di Modal */
+.avatar-picker { display: flex; gap: 10px; margin: 8px 0; }
+.av-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 14px; border: 2px solid #bae6fd; background: #fff; color: #0369a1; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: none; }
+.av-opt img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #e0f2fe; }
+.av-opt.selected { border-color: #0284c7; background: #e0f2fe; }
+
+/* Avatar kecil di Feed Galeri & Mood */
+.feed-author { display: flex; align-items: center; gap: 8px; }
+.feed-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; flex-shrink: 0; background: #fff; }
