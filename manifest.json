@@ -1,7 +1,7 @@
 {
   "name": "Our Little Space",
   "short_name": "Little Space",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#fff8dc",
   "theme_color": "#d93632",
