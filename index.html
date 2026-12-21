@@ -13,7 +13,7 @@
 <style>
 /* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN --- */
 #confettiCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;background:transparent!important;border:0!important;border-radius:0!important;z-index:9999!important}
-.anniv-letter{background:rgba(255,255,255,.92);border:3px solid #38bdf8;border-radius:22px;padding:20px 16px;position:relative;box-shadow:0 8px 24px rgba(56,189,248,.22),inset 0 0 0 3px #bae6fd}
+.anniv-letter{background:rgba(255,255,255,.94);border:3px solid #38bdf8;border-radius:22px;padding:20px 16px;position:relative;box-shadow:0 8px 24px rgba(56,189,248,.22),inset 0 0 0 3px #bae6fd}
 .anniv-letter::before{content:"🖍️✨🦖🤍";position:absolute;top:-13px;right:14px;background:#0284c7;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #bae6fd}
 .anniv-names{display:inline-block;background:linear-gradient(90deg,#0284c7,#38bdf8,#d93632);color:#fff;font-weight:900;font-size:14px;padding:6px 16px;border-radius:14px;margin:6px 0 12px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(3,105,161,.25);letter-spacing:1px}
 .anniv-msg{font-size:13.5px;line-height:1.65;color:#1e293b;margin:0;text-align:left}
@@ -21,9 +21,10 @@
 @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 
 :root{--sky:#38bdf8;--sky-dark:#0284c7;--sky-soft:#e0f2fe;--red:#ef4444;--yellow:#facc15;--ink:#1e293b;--muted:#64748b}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
+  padding-bottom:96px; /* Ruang aman agar tidak ketutupan menu bawah */
   font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;
   color:var(--ink);
   background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 45%,#f8fafc 100%);
@@ -33,18 +34,18 @@ body{
 header{
   background:linear-gradient(135deg,#38bdf8 0%,#7dd3fc 100%);
   color:#ffffff;
-  padding:18px 14px;
+  padding:16px 14px;
   text-align:center;
   border-bottom:5px solid rgba(255,255,255,.85);
   box-shadow:0 6px 20px rgba(2,132,199,.18);
 }
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
-header h1{margin:0;font-size:22px;letter-spacing:1px;text-shadow:2px 2px 0 #0369a1}
-header p{margin:4px 0 0;color:#f0f9ff;font-size:13px;font-weight:700;text-shadow:1px 1px 0 rgba(3,105,161,.5)}
-.mascot{width:58px;height:58px;flex-shrink:0;object-fit:contain;background:transparent;filter:drop-shadow(0 4px 6px rgba(3,105,161,.25))}
-main{max-width:900px;margin:18px auto;padding:0 14px}
+header h1{margin:0;font-size:21px;letter-spacing:1px;text-shadow:2px 2px 0 #0369a1}
+header p{margin:4px 0 0;color:#f0f9ff;font-size:12.5px;font-weight:700;text-shadow:1px 1px 0 rgba(3,105,161,.5)}
+.mascot{width:54px;height:54px;flex-shrink:0;object-fit:contain;background:transparent;filter:drop-shadow(0 4px 6px rgba(3,105,161,.25))}
+main{max-width:900px;margin:16px auto;padding:0 14px}
 .panel{
-  background:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.76);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border-radius:24px;
@@ -53,67 +54,120 @@ main{max-width:900px;margin:18px auto;padding:0 14px}
   border:2px solid rgba(255,255,255,.9);
   margin-bottom:16px;
 }
-h2{font-size:19px;margin:0 0 10px;color:#0369a1}.muted{color:var(--muted);font-size:13px}
+h2{font-size:18.5px;margin:0 0 8px;color:#0369a1}.muted{color:var(--muted);font-size:13px}
 input,textarea,select,button{font:inherit}
 input,textarea,select{
-  width:100%;padding:12px;
+  width:100%;padding:14px;
   border:2px solid #bae6fd;
-  border-radius:14px;
-  background:rgba(255,255,255,.85);
+  border-radius:16px;
+  background:rgba(255,255,255,.9);
   color:var(--ink);
   margin:6px 0 12px;
+  font-size:15px;
 }
 input:focus,textarea:focus{outline:none;border-color:#0284c7;background:#fff}
+
+/* --- TOMBOL EMPUK & NYAMAN JEMPOL (MIN 50PX) --- */
 button{
-  border:0;border-radius:14px;padding:11px 15px;
-  background:var(--sky-dark);color:white;font-weight:800;
-  cursor:pointer;box-shadow:0 4px 0 #075985;transition:transform .1s;
+  border:0;border-radius:16px;
+  padding:14px 18px;
+  min-height:50px;
+  background:var(--sky-dark);color:white;font-weight:800;font-size:14.5px;
+  cursor:pointer;box-shadow:0 4px 0 #075985;
+  transition:transform .1s ease, box-shadow .1s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-button:active{transform:translateY(2px)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #075985}
 button.secondary{background:#fef08a;color:#713f12;box-shadow:0 4px 0 #ca8a04}
-button.light{background:rgba(255,255,255,.85);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
-button:disabled{opacity:.5}
-.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 2px}
-.tabs button{padding:11px 5px;font-size:13px;background:rgba(255,255,255,.75);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
-.tabs button.active{background:var(--sky-dark);color:white;border-color:var(--sky-dark);box-shadow:0 3px 0 #075985}
-.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:rgba(255,255,255,.65);border:2px solid #bae6fd;border-radius:18px;padding:14px}.card h3{margin:0 0 6px;color:#0284c7}
-.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #7dd3fc;border-radius:18px;padding:12px;margin:10px 0;background:rgba(255,255,255,.78)}
-canvas{width:100%;height:auto;border:2px dashed #38bdf8;border-radius:14px;touch-action:none;background:#fff}
+button.secondary:active{box-shadow:0 1px 0 #ca8a04}
+button.light{background:rgba(255,255,255,.9);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
+button.light:active{box-shadow:0 1px 0 #bae6fd}
+button:disabled{opacity:.5;pointer-events:none}
+
+/* Tombol utama di form jadi lebar penuh agar mudah dijangkau jempol kiri/kanan */
+#create, #join, #saveMood, #copyCode{width:100%;margin-top:4px}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:110px}
+
+/* --- BOTTOM NAVIGATION BAR MELAYANG UNTUK JEMPOL --- */
+.tabs{
+  position:fixed;
+  bottom:10px;
+  left:12px;
+  right:12px;
+  max-width:600px;
+  margin:0 auto;
+  z-index:900;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  padding:8px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:2px solid #ffffff;
+  border-radius:24px;
+  box-shadow:0 10px 30px rgba(2,132,199,.25), 0 0 0 1px #bae6fd;
+}
+.tabs button{
+  flex-direction:column;
+  min-height:58px;
+  padding:6px 4px;
+  font-size:11px;
+  line-height:1.2;
+  gap:3px;
+  border-radius:16px;
+  background:transparent;
+  color:#0369a1;
+  border:0;
+  box-shadow:none;
+}
+.tabs button .tab-ico{font-size:20px;line-height:1}
+.tabs button.active{
+  background:linear-gradient(135deg,#0284c7,#38bdf8);
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(2,132,199,.35);
+  transform:translateY(-2px);
+}
+
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.72);border:2px solid #bae6fd;border-radius:20px;padding:16px}.card h3{margin:0 0 8px;color:#0284c7}
+.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #7dd3fc;border-radius:20px;padding:14px;margin:12px 0;background:rgba(255,255,255,.82)}
+canvas{width:100%;height:auto;border:2px dashed #38bdf8;border-radius:16px;touch-action:none;background:#fff}
 
 /* --- STIKER MOOD SHIN-CHAN TANPA KOTAK LATAR BELAKANG --- */
-.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
 .mood-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:8px 4px;
-  background:rgba(255,255,255,.45);
+  padding:10px 4px;
+  min-height:84px;
+  background:rgba(255,255,255,.5);
   border:2px solid transparent;
-  border-radius:16px;
+  border-radius:18px;
   box-shadow:none;
   color:var(--ink);
-  gap:4px;
+  gap:5px;
   transition:all .15s ease;
 }
 .mood-btn img{width:54px;height:54px;object-fit:contain;background:transparent;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
 .mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center;color:#0369a1}
 .mood-btn.selected{
-  background:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.95);
   border-color:#38bdf8;
   box-shadow:0 4px 12px rgba(56,189,248,.28);
   transform:scale(1.05);
 }
 
-.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:2px solid #38bdf8;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #7dd3fc}
+.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:2px solid #38bdf8;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #7dd3fc}
 .welcome-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.9);border:2px dashed #0284c7;color:#0284c7;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
-#app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#0284c7;margin:8px 0;background:rgba(255,255,255,.85);padding:10px;border-radius:14px;border:2px dashed #38bdf8}
-footer{text-align:center;color:#0369a1;font-size:12px;padding:20px;font-weight:700}
+#app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#0284c7;margin:8px 0;background:rgba(255,255,255,.85);padding:12px;border-radius:16px;border:2px dashed #38bdf8}
+footer{text-align:center;color:#0369a1;font-size:12px;padding:16px 20px 24px;font-weight:700}
 
 .capsule-modal{position:fixed;inset:0;background:rgba(15,23,42,.75);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
 .capsule-box{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border:4px solid #ffffff;border-radius:26px;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 4px #38bdf8;overflow:hidden}
 .capsule-head{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid rgba(255,255,255,.8)}
 .capsule-head h3{margin:0;font-size:18px;text-shadow:1px 1px 0 #075985}
-.capsule-close{background:#ffffff;color:#0284c7;border-radius:999px;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 #bae6fd}
+.capsule-close{background:#ffffff;color:#0284c7;border-radius:999px;padding:6px 14px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #bae6fd}
 .capsule-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
 .polaroid-card{background:#ffffff;padding:12px 12px 18px;border-radius:10px;box-shadow:0 8px 20px rgba(2,132,199,.16);border:2px solid #bae6fd;position:relative;transform:rotate(-1.2deg);transition:transform .2s}
 .polaroid-card:nth-child(even){transform:rotate(1.2deg)}
@@ -123,9 +177,9 @@ footer{text-align:center;color:#0369a1;font-size:12px;padding:20px;font-weight:7
 .polaroid-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .polaroid-note{font-size:17px;font-weight:900;color:#0284c7;margin:8px 0 4px;text-align:center}
 .polaroid-caption{background:#f0f9ff;border-left:4px solid #38bdf8;padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#1e293b;font-style:italic}
-.capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-@media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
+@media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}header h1{font-size:19px}}
 </style></head>
 
 <body>
@@ -151,7 +205,10 @@ footer{text-align:center;color:#0369a1;font-size:12px;padding:20px;font-weight:7
 <section id="app">
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><h2 id="welcome" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:18px">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo" style="margin:0;font-size:12px">Ruang pribadi kalian berdua.</p></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="light" id="refreshBtn" title="Segarkan" style="padding:8px 11px;font-size:14px">🔄</button><button class="light" id="leave" style="padding:8px 12px;font-size:13px">Keluar</button></div></div>
 <div class="tabs">
-<button class="active" data-tab="pap">📸 PAP & Coretan</button><button data-tab="mood">🖍️ Status Mood</button><button data-tab="capsule">💌 Kapsul Kenangan</button><button data-tab="gallery">🎨 Galeri Kita</button>
+  <button class="active" data-tab="pap"><span class="tab-ico">📸</span><span>PAP</span></button>
+  <button data-tab="mood"><span class="tab-ico">🖍️</span><span>Mood</span></button>
+  <button data-tab="capsule"><span class="tab-ico">💌</span><span>Kapsul</span></button>
+  <button data-tab="gallery"><span class="tab-ico">🎨</span><span>Galeri</span></button>
 </div></div>
 
 <section id="tab-pap" class="panel">
