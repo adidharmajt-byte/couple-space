@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d93632"><title>Our Little Space — Shin-chan Edition</title>
+<meta name="theme-color" content="#38bdf8"><title>Our Little Space — Shin-chan Edition</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,72 +11,128 @@
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-/* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN (MERAH & BIRU MUDA) --- */
+/* --- ANIMASI KONFETI & KARTU SURAT SHIN-CHAN --- */
 #confettiCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;background:transparent!important;border:0!important;border-radius:0!important;z-index:9999!important}
-.anniv-letter{background:linear-gradient(135deg,#fff5f5 0%,#eef8ff 100%);border:3px solid #4aa3df;border-radius:20px;padding:18px 16px;position:relative;box-shadow:0 8px 20px rgba(74,163,223,.22),inset 0 0 0 3px #ffd84d}
-.anniv-letter::before{content:"🖍️✨🦖🤍";position:absolute;top:-13px;right:14px;background:#d93632;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #ffd84d}
-.anniv-names{display:inline-block;background:linear-gradient(90deg,#d93632,#4aa3df);color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:12px;margin:6px 0 10px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(56,43,36,.2)}
-.anniv-msg{font-size:13.5px;line-height:1.65;color:#382b24;margin:0;text-align:left}
-.btn-celebrate{background:linear-gradient(135deg,#d93632 0%,#4aa3df 100%)!important;color:#fff!important;box-shadow:0 4px 0 #274963!important;animation:pulseBtn 1.5s infinite}
+.anniv-letter{background:rgba(255,255,255,.92);border:3px solid #38bdf8;border-radius:22px;padding:20px 16px;position:relative;box-shadow:0 8px 24px rgba(56,189,248,.22),inset 0 0 0 3px #bae6fd}
+.anniv-letter::before{content:"🖍️✨🦖🤍";position:absolute;top:-13px;right:14px;background:#0284c7;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;border:2px solid #bae6fd}
+.anniv-names{display:inline-block;background:linear-gradient(90deg,#0284c7,#38bdf8,#d93632);color:#fff;font-weight:900;font-size:14px;padding:6px 16px;border-radius:14px;margin:6px 0 12px;text-align:center;line-height:1.4;box-shadow:0 3px 0 rgba(3,105,161,.25);letter-spacing:1px}
+.anniv-msg{font-size:13.5px;line-height:1.65;color:#1e293b;margin:0;text-align:left}
+.btn-celebrate{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 50%,#ef4444 100%)!important;color:#fff!important;box-shadow:0 4px 0 #0369a1!important;animation:pulseBtn 1.5s infinite}
 @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-:root{--red:#d93632;--red2:#ef5147;--yellow:#ffd84d;--cream:#fff9df;--ink:#382b24;--muted:#7d6b61;--blue:#4aa3df;--green:#59b86c}
+
+:root{--sky:#38bdf8;--sky-dark:#0284c7;--sky-soft:#e0f2fe;--red:#ef4444;--yellow:#facc15;--ink:#1e293b;--muted:#64748b}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;color:var(--ink);background-color:#fff8dc;background-image:radial-gradient(circle at 20px 25px,#ef514728 7px,transparent 8px),radial-gradient(circle at 85px 75px,#4aa3df28 8px,transparent 9px),radial-gradient(circle at 130px 30px,#59b86c28 7px,transparent 8px),linear-gradient(45deg,#ffd84d22 25%,transparent 25%,transparent 75%,#ffd84d22 75%);background-size:160px 120px}
-header{background:linear-gradient(135deg,#d93632,#f06435);color:white;padding:18px 14px;text-align:center;border-bottom:6px solid #ffd84d;box-shadow:0 4px 12px #d9363230}
+body{
+  margin:0;
+  font-family:'Comic Sans MS','Chalkboard SE',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 45%,#f8fafc 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+header{
+  background:linear-gradient(135deg,#38bdf8 0%,#7dd3fc 100%);
+  color:#ffffff;
+  padding:18px 14px;
+  text-align:center;
+  border-bottom:5px solid rgba(255,255,255,.85);
+  box-shadow:0 6px 20px rgba(2,132,199,.18);
+}
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:0 auto}
-header h1{margin:0;font-size:23px;letter-spacing:1px;text-shadow:2px 2px 0 #8f1b18}
-header p{margin:4px 0 0;color:#fff3c4;font-size:13px;font-weight:700}
-.mascot{width:54px;height:54px;flex-shrink:0;object-fit:contain;border-radius:50%;filter:drop-shadow(0 3px 0 #8f1b18)}
+header h1{margin:0;font-size:22px;letter-spacing:1px;text-shadow:2px 2px 0 #0369a1}
+header p{margin:4px 0 0;color:#f0f9ff;font-size:13px;font-weight:700;text-shadow:1px 1px 0 rgba(3,105,161,.5)}
+.mascot{width:58px;height:58px;flex-shrink:0;object-fit:contain;background:transparent;filter:drop-shadow(0 4px 6px rgba(3,105,161,.25))}
 main{max-width:900px;margin:18px auto;padding:0 14px}
-.panel{background:rgba(255,255,255,.96);border-radius:22px;padding:18px;box-shadow:0 8px 24px #382b2414;border:3px solid #ffd84d;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 10px;color:#b82521}.muted{color:var(--muted);font-size:13px}
+.panel{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 8px 30px rgba(2,132,199,.1);
+  border:2px solid rgba(255,255,255,.9);
+  margin-bottom:16px;
+}
+h2{font-size:19px;margin:0 0 10px;color:#0369a1}.muted{color:var(--muted);font-size:13px}
 input,textarea,select,button{font:inherit}
-input,textarea,select{width:100%;padding:12px;border:2px solid #f5d65b;border-radius:14px;background:#fffdf7;color:var(--ink);margin:6px 0 12px}
-button{border:0;border-radius:14px;padding:11px 15px;background:var(--red);color:white;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #961d1a;transition:transform .1s}
+input,textarea,select{
+  width:100%;padding:12px;
+  border:2px solid #bae6fd;
+  border-radius:14px;
+  background:rgba(255,255,255,.85);
+  color:var(--ink);
+  margin:6px 0 12px;
+}
+input:focus,textarea:focus{outline:none;border-color:#0284c7;background:#fff}
+button{
+  border:0;border-radius:14px;padding:11px 15px;
+  background:var(--sky-dark);color:white;font-weight:800;
+  cursor:pointer;box-shadow:0 4px 0 #075985;transition:transform .1s;
+}
 button:active{transform:translateY(2px)}
-button.secondary{background:var(--yellow);color:#49351f;box-shadow:0 4px 0 #cca018}
-button.light{background:#e6f5ff;color:#274963;box-shadow:0 4px 0 #a9d4f2}
+button.secondary{background:#fef08a;color:#713f12;box-shadow:0 4px 0 #ca8a04}
+button.light{background:rgba(255,255,255,.85);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
 button:disabled{opacity:.5}
 .row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.tabs button{padding:11px 5px;font-size:13px;background:#fff2b2;color:#5c3d1e;box-shadow:0 3px 0 #d9b126}
-.tabs button.active{background:var(--red);color:white;box-shadow:0 3px 0 #961d1a}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 2px}
+.tabs button{padding:11px 5px;font-size:13px;background:rgba(255,255,255,.75);color:#0369a1;border:1.5px solid #bae6fd;box-shadow:0 3px 0 #bae6fd}
+.tabs button.active{background:var(--sky-dark);color:white;border-color:var(--sky-dark);box-shadow:0 3px 0 #075985}
 .hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:var(--cream);border:2px solid #f5d65b;border-radius:18px;padding:14px}.card h3{margin:0 0 6px;color:#b82521}
-.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #ef5147;border-radius:16px;padding:12px;margin:10px 0;background:#fffef8}
-canvas{width:100%;height:auto;border:2px dashed #ef5147;border-radius:14px;touch-action:none;background:#fff}
-.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.mood-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:#fff9df;border:2px solid #f5d65b;border-radius:16px;box-shadow:0 3px 0 #e0ba34;color:var(--ink);gap:4px}
-.mood-btn img{width:46px;height:46px;object-fit:contain}.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center}
-.mood-btn.selected{background:#ffe484;border-color:#d93632;outline:2px solid #d93632;transform:scale(1.03)}
-.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffd84d,#ffe885);color:#b82521;border:2px solid #ef5147;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #ef5147}
-.welcome-pill{display:inline-flex;align-items:center;gap:4px;background:#fff2b2;border:2px dashed #d93632;color:#d93632;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
-#app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#d93632;margin:8px 0;background:#fff9df;padding:10px;border-radius:14px;border:2px dashed #d93632}
-footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:700}
+.card{background:rgba(255,255,255,.65);border:2px solid #bae6fd;border-radius:18px;padding:14px}.card h3{margin:0 0 6px;color:#0284c7}
+.photo{max-width:100%;border-radius:14px;display:block}.feeditem{border:2px dashed #7dd3fc;border-radius:18px;padding:12px;margin:10px 0;background:rgba(255,255,255,.78)}
+canvas{width:100%;height:auto;border:2px dashed #38bdf8;border-radius:14px;touch-action:none;background:#fff}
 
-.capsule-modal{position:fixed;inset:0;background:rgba(38,24,18,.82);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
-.capsule-box{background:linear-gradient(180deg,#fffdf5,#fff4cc);border:4px solid #ffd84d;border-radius:26px;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 4px #d93632;overflow:hidden}
-.capsule-head{background:linear-gradient(135deg,#d93632,#f06435);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #ffd84d}
-.capsule-head h3{margin:0;font-size:18px;text-shadow:1px 1px 0 #8f1b18}
-.capsule-close{background:#ffd84d;color:#49351f;border-radius:999px;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 #b88d14}
+/* --- STIKER MOOD SHIN-CHAN TANPA KOTAK LATAR BELAKANG --- */
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.mood-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 4px;
+  background:rgba(255,255,255,.45);
+  border:2px solid transparent;
+  border-radius:16px;
+  box-shadow:none;
+  color:var(--ink);
+  gap:4px;
+  transition:all .15s ease;
+}
+.mood-btn img{width:54px;height:54px;object-fit:contain;background:transparent;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+.mood-btn span{font-size:11px;font-weight:800;line-height:1.2;text-align:center;color:#0369a1}
+.mood-btn.selected{
+  background:rgba(255,255,255,.92);
+  border-color:#38bdf8;
+  box-shadow:0 4px 12px rgba(56,189,248,.28);
+  transform:scale(1.05);
+}
+
+.cute-name{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:2px solid #38bdf8;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:900;box-shadow:0 2px 0 #7dd3fc}
+.welcome-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.9);border:2px dashed #0284c7;color:#0284c7;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:900}
+#app{display:none}.code{font-size:26px;letter-spacing:4px;font-weight:900;text-align:center;color:#0284c7;margin:8px 0;background:rgba(255,255,255,.85);padding:10px;border-radius:14px;border:2px dashed #38bdf8}
+footer{text-align:center;color:#0369a1;font-size:12px;padding:20px;font-weight:700}
+
+.capsule-modal{position:fixed;inset:0;background:rgba(15,23,42,.75);backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s ease}
+.capsule-box{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border:4px solid #ffffff;border-radius:26px;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 4px #38bdf8;overflow:hidden}
+.capsule-head{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid rgba(255,255,255,.8)}
+.capsule-head h3{margin:0;font-size:18px;text-shadow:1px 1px 0 #075985}
+.capsule-close{background:#ffffff;color:#0284c7;border-radius:999px;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 #bae6fd}
 .capsule-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
-.polaroid-card{background:#ffffff;padding:12px 12px 18px;border-radius:8px;box-shadow:0 8px 20px rgba(56,43,36,.18);border:2px solid #f3e5ab;position:relative;transform:rotate(-1.2deg);transition:transform .2s}
+.polaroid-card{background:#ffffff;padding:12px 12px 18px;border-radius:10px;box-shadow:0 8px 20px rgba(2,132,199,.16);border:2px solid #bae6fd;position:relative;transform:rotate(-1.2deg);transition:transform .2s}
 .polaroid-card:nth-child(even){transform:rotate(1.2deg)}
 .polaroid-card:hover{transform:rotate(0deg) scale(1.01)}
-.polaroid-tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(255,216,77,.75);border-left:2px dashed #e0b828;border-right:2px dashed #e0b828;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.polaroid-card img{width:100%;border-radius:4px;display:block;border:1px solid #eee}
+.polaroid-tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(125,211,252,.75);border-left:2px dashed #0284c7;border-right:2px dashed #0284c7;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.polaroid-card img{width:100%;border-radius:6px;display:block;border:1px solid #e0f2fe}
 .polaroid-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.polaroid-note{font-size:17px;font-weight:900;color:#b82521;margin:8px 0 4px;text-align:center}
-.polaroid-caption{background:#fff9df;border-left:4px solid #ef5147;padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#4a3728;font-style:italic}
-.capsule-counter{display:inline-block;background:#ffd84d;color:#5c3d1e;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.polaroid-note{font-size:17px;font-weight:900;color:#0284c7;margin:8px 0 4px;text-align:center}
+.polaroid-caption{background:#f0f9ff;border-left:4px solid #38bdf8;padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#1e293b;font-style:italic}
+.capsule-counter{display:inline-block;background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.mood-grid{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
 </style></head>
+
 <body>
 <header>
   <div class="brand">
     <img class="mascot" src="icon1.png" alt="Shin-chan">
-    <div><h1>★ OUR LITTLE SPACE ★</h1><p>Dunia kecil berdua Adi & Lesti 🤍🦖</p></div>
+    <div><h1>★ OUR LITTLE SPACE ★</h1><p>Dunia kecil berdua kita 🤍🦖</p></div>
     <img class="mascot" src="icon2.png" alt="Shiro">
   </div>
 </header>
@@ -104,7 +160,7 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <div id="editorWrap" class="hidden">
 <canvas id="canvas" width="900" height="900"></canvas>
 <div class="row"><button class="light" data-sticker="❤️">❤️</button><button class="light" data-sticker="🦖">🦖 Chocobi</button><button class="light" data-sticker="🐶">🐶 Shiro</button><button class="light" data-sticker="⭐">⭐</button></div>
-<label class="muted">Warna coretan</label><input type="color" id="penColor" value="#d93632">
+<label class="muted">Warna coretan</label><input type="color" id="penColor" value="#0284c7">
 <label class="muted">Catatan singkat di foto</label><input id="photoNote" placeholder="Contoh: hari ini kangen kamu ♡">
 <label class="muted">Pesan untuk pasangan</label><textarea id="photoCaption" rows="2" placeholder="Tulis pesan kecil..."></textarea>
 <div class="row"><button class="light" id="undo">Undo</button><button class="light" id="clear">Reset coretan</button><button id="savePap">Simpan PAP ♡</button></div>
@@ -114,15 +170,16 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
 <section id="tab-mood" class="panel hidden"><h2>Status Mood Shin-chan 🖍️</h2><p class="muted">Pilih ekspresi Shin-chan yang paling pas sama perasaanmu hari ini!</p>
 <div class="mood-grid" id="moods"></div><input id="moodNote" placeholder="Ada cerita seru atau keluh kesah hari ini?"><button id="saveMood">Bagikan mood</button><div id="moodList"></div>
 </section>
+
 <section id="tab-capsule" class="panel hidden">
   <h2>Kapsul Anniversary 💌</h2>
   <p class="muted">Semua PAP otomatis tersimpan di Galeri. Pilih momen terbaik untuk dikunci di dalam kapsul waktu hingga hari spesial kalian tiba.</p>
   <div class="card">
     <h3>🗓️ Kapsul Waktu Spesial</h3>
     <span class="capsule-counter" id="capsuleCount">0 kenangan terkunci di kapsul</span>
-    <div id="annivCountdown" class="hidden" style="background:linear-gradient(135deg,#ffe5e5,#e6f5ff);border:2px dashed #d93632;border-radius:14px;padding:12px;text-align:center;margin:8px 0 12px">
-      <div style="font-size:12px;font-weight:800;color:#274963;margin-bottom:4px">⏳ Menuju Hari Anniversary Kita:</div>
-      <div id="annivTimerText" style="font-size:17px;font-weight:900;color:#d93632"></div>
+    <div id="annivCountdown" class="hidden" style="background:rgba(255,255,255,.85);border:2px dashed #38bdf8;border-radius:14px;padding:12px;text-align:center;margin:8px 0 12px">
+      <div style="font-size:12px;font-weight:800;color:#0369a1;margin-bottom:4px">⏳ Menuju Hari Anniversary Kita:</div>
+      <div id="annivTimerText" style="font-size:17px;font-weight:900;color:#0284c7"></div>
     </div>
     <input type="date" id="anniversaryDate">
     <div class="row">
@@ -146,7 +203,8 @@ footer{text-align:center;color:#7d6b61;font-size:12px;padding:20px;font-weight:7
   </div>
 </div>
 
-<footer>★ Dibuat dengan penuh cinta untuk Lestina ★ Our Little Space</footer>
+<footer>★ Dibuat dengan penuh cinta ★ Our Little Space</footer>
+
 <script>
 const SUPABASE_URL = 'https://qgxjokrbrnctpgigrrrg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_i8BADfhI7RmGCxy4OsOcFQ_DNux5jzW';
@@ -170,7 +228,7 @@ const moodImgMap = {
 
 function shinFace(type){
   const src = moodImgMap[type] || moodImgMap.happy;
-  return `<img src="${src}" alt="${type}" style="width:100%;height:100%;object-fit:contain;display:block">`;
+  return '<img src="' + src + '" alt="' + type + '" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent">';
 }
 
 const moods=[
@@ -199,7 +257,7 @@ async function saveToCloud(){
 }
 function enter(c,n){
   room=c;currentUser=n;$('gate').classList.add('hidden');$('app').style.display='block';
-  $('welcome').innerHTML=`<span>Hai,</span><span class="welcome-pill">🖍️ ${esc(n)}</span><span>💕</span>`;
+  $('welcome').innerHTML='<span>Hai,</span><span class="welcome-pill">🖍️ ' + esc(n) + '</span><span>💕</span>';
   $('roomInfo').textContent='Kode Ruang: '+c+' (Bagikan ke pasanganmu)';render();
 }
 $('create').onclick=async()=>{
@@ -231,6 +289,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
   ['pap','mood','capsule','gallery'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));await syncFromCloud();
 });
+
 $('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{image=new Image();image.onload=()=>{let c=$('canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let s=Math.max(900/image.width,900/image.height),w=image.width*s,h=image.height*s;ctx.drawImage(image,(900-w)/2,(900-h)/2,w,h);strokes=[];$('editorWrap').classList.remove('hidden')};image.src=r.result};r.readAsDataURL(f)};
 const canvas=$('canvas'),ctx=canvas.getContext('2d');let drawing=false,last=null;
 function redraw(){if(image){let s=Math.max(900/image.width,900/image.height),w=image.width*s,h=image.height*s;ctx.clearRect(0,0,900,900);ctx.drawImage(image,(900-w)/2,(900-h)/2,w,h)}strokes.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();if(s.sticker){ctx.font='76px sans-serif';ctx.fillText(s.sticker,s.points[0].x,s.points[0].y)}})}
@@ -254,7 +313,7 @@ $('savePap').onclick=async()=>{
   },'image/jpeg',.82);
 };
 moods.forEach(([type,e,t])=>{
-  let b=document.createElement('button');b.type='button';b.className='mood-btn';b.innerHTML=`${shinFace(type)}<span>${t}</span>`;
+  let b=document.createElement('button');b.type='button';b.className='mood-btn';b.innerHTML=shinFace(type)+'<span>'+t+'</span>';
   b.onclick=()=>{document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('moodNote').dataset.choice=e+' '+t;$('moodNote').dataset.face=type;};
   $('moods').append(b);
 });
@@ -270,13 +329,10 @@ $('saveAnniversary').onclick=async()=>{
   if(!chosenDate)return alert('Pilih tanggalnya dulu ya 📅');
   $('saveAnniversary').disabled=true;
   $('saveAnniversary').textContent='Menyimpan...';
-  
   const {data}=await db.from('couple_rooms').select('data').eq('code',room).single();
   if(data && data.data) currentData=data.data;
-  
   currentData.anniversary=chosenDate;
   await saveToCloud();
-  
   $('saveAnniversary').disabled=false;
   $('saveAnniversary').textContent='Simpan tanggal';
   celebrated=false;
@@ -290,7 +346,7 @@ function launchShinchanConfetti(){
   if(!cvs){cvs=document.createElement('canvas');cvs.id='confettiCanvas';document.body.appendChild(cvs);}
   const c=cvs.getContext('2d');
   cvs.width=window.innerWidth;cvs.height=window.innerHeight;
-  const colors=['#d93632','#ef5147','#4aa3df','#7cc4f5','#ffd84d'];
+  const colors=['#38bdf8','#0284c7','#7dd3fc','#ef4444','#facc15'];
   const pieces=Array.from({length:130},()=>({
     x:Math.random()*cvs.width,
     y:Math.random()*cvs.height-cvs.height,
@@ -312,7 +368,7 @@ function launchShinchanConfetti(){
       if(p.y>cvs.height){p.y=-20;p.x=Math.random()*cvs.width;}
       c.save();c.translate(p.x,p.y);c.rotate(p.rot*Math.PI/180);
       c.fillStyle=p.color;
-      if(p.shape==='heart'){c.font='16px sans-serif';c.fillText('❤️',-8,8);}
+      if(p.shape==='heart'){c.font='16px sans-serif';c.fillText('🩵',-8,8);}
       else{c.fillRect(-p.w/2,-p.h/2,p.w,p.h);}
       c.restore();
     });
@@ -326,30 +382,26 @@ function launchShinchanConfetti(){
 function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected=currentData.photos.filter(p=>p.capsule);
-  const letterHTML=`
-    <div class="anniv-letter">
-      <div style="text-align:center">
-        <div style="font-size:12px;font-weight:900;color:#4aa3df;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>
-        <div class="anniv-names">Adi Dharma Jaya Tirta<br>❤️ & ❤️<br>Lestina Greselin Limbong</div>
-      </div>
-      <p class="anniv-msg">
-        Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>
-        Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖💙❤️
-      </p>
-    </div>
-  `;
-  const photosHTML=selected.length ? selected.map(p=>`
-    <div class="polaroid-card">
-      <div class="polaroid-tape"></div>
-      <img src="${p.data}" alt="Kenangan">
-      <div class="polaroid-meta">
-        <span class="cute-name">💌 ${esc(p.by)}</span>
-        <small class="muted">📅 ${new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small>
-      </div>
-      ${p.note?`<div class="polaroid-note">“${esc(p.note)}”</div>`:''}
-      ${p.caption?`<div class="polaroid-caption">${esc(p.caption)}</div>`:''}
-    </div>
-  `).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+  const letterHTML='<div class="anniv-letter">'
+    +'<div style="text-align:center">'
+    +'<div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>'
+    +'<div class="anniv-names">AKU ❤️ & ❤️ KAMU</div>'
+    +'</div>'
+    +'<p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p>'
+    +'</div>';
+
+  const photosHTML=selected.length ? selected.map(p=>
+    '<div class="polaroid-card">'
+    +'<div class="polaroid-tape"></div>'
+    +'<img src="'+p.data+'" alt="Kenangan">'
+    +'<div class="polaroid-meta">'
+    +'<span class="cute-name">💌 '+esc(p.by)+'</span>'
+    +'<small class="muted">📅 '+new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small>'
+    +'</div>'
+    +(p.note?'<div class="polaroid-note">“'+esc(p.note)+'”</div>':'')
+    +(p.caption?'<div class="polaroid-caption">'+esc(p.caption)+'</div>':'')
+    +'</div>'
+  ).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
 
   $('capsuleModalBody').innerHTML=letterHTML+photosHTML;
   $('capsuleModal').classList.remove('hidden');
@@ -393,7 +445,7 @@ function startAnnivTimer(){
           h=Math.floor((diff%86400000)/3600000),
           m=Math.floor((diff%3600000)/60000),
           s=Math.floor((diff%60000)/1000);
-    txt.innerHTML=`${d} Hari · ${h} Jam · ${m} Menit · ${s} Detik 💖`;
+    txt.innerHTML=d+' Hari · '+h+' Jam · '+m+' Menit · '+s+' Detik 🩵';
   };
   update();
   timerInterval=setInterval(update,1000);
@@ -404,8 +456,24 @@ function render(){
   startAnnivTimer();
   let capCount=d.photos.filter(p=>p.capsule).length;
   $('capsuleCount').textContent=capCount+' kenangan terkunci di kapsul';
-  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>`<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start"><div style="width:48px;height:48px;flex-shrink:0;margin-top:2px">${shinFace(m.face||'happy')}</div><div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 ${esc(m.by)}</span></div><div style="font-weight:800;color:#b82521;font-size:15px">${esc(m.mood)}</div>${m.note?`<p style="margin:4px 0">${esc(m.note)}</p>`:''}<small class="muted">${new Date(m.date).toLocaleString('id-ID')}</small></div></div>`).join('');
-  $('galleryList').innerHTML=d.photos.map(p=>`<div class="feeditem"><img class="photo" src="${p.data}"><p style="margin:10px 0 6px"><span class="cute-name">🖍️ ${esc(p.by)}</span> · <small class="muted">${new Date(p.date).toLocaleDateString('id-ID')}</small></p>${p.note?`<h3 style="margin:6px 0 4px;font-size:17px;color:#b82521">${esc(p.note)}</h3>`:''}${p.caption?`<p style="margin:0 0 10px;line-height:1.45">${esc(p.caption)}</p>`:''}<div style="display:flex;gap:8px;align-items:center"><button class="secondary" style="flex:1" onclick="toggleCapsule(${p.id})">${p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul'}</button><button class="light" style="padding:11px 14px;background:#ffe5e5;color:#b82521;box-shadow:0 4px 0 #e0a3a3" title="Hapus foto" onclick="deletePhoto(${p.id})">🗑️</button></div></div>`).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
+  $('moodList').innerHTML=d.moods.slice(0,10).map(m=>
+    '<div class="feeditem" style="display:flex;gap:12px;align-items:flex-start">'
+    +'<div style="width:52px;height:52px;flex-shrink:0;margin-top:2px;background:transparent">'+shinFace(m.face||'happy')+'</div>'
+    +'<div style="flex:1"><div style="margin-bottom:4px"><span class="cute-name">🐾 '+esc(m.by)+'</span></div>'
+    +'<div style="font-weight:800;color:#0284c7;font-size:15px">'+esc(m.mood)+'</div>'
+    +(m.note?'<p style="margin:4px 0">'+esc(m.note)+'</p>':'')
+    +'<small class="muted">'+new Date(m.date).toLocaleString('id-ID')+'</small></div></div>'
+  ).join('');
+  $('galleryList').innerHTML=d.photos.map(p=>
+    '<div class="feeditem"><img class="photo" src="'+p.data+'">'
+    +'<p style="margin:10px 0 6px"><span class="cute-name">🖍️ '+esc(p.by)+'</span> · <small class="muted">'+new Date(p.date).toLocaleDateString('id-ID')+'</small></p>'
+    +(p.note?'<h3 style="margin:6px 0 4px;font-size:17px;color:#0284c7">'+esc(p.note)+'</h3>':'')
+    +(p.caption?'<p style="margin:0 0 10px;line-height:1.45">'+esc(p.caption)+'</p>':'')
+    +'<div style="display:flex;gap:8px;align-items:center">'
+    +'<button class="secondary" style="flex:1" onclick="toggleCapsule('+p.id+')">'+(p.capsule?'✓ Tersimpan di kapsul':'💌 Masukkan ke kapsul')+'</button>'
+    +'<button class="light" style="padding:11px 14px;background:#ffe5e5;color:#b82521;border-color:#fecaca;box-shadow:0 4px 0 #fca5a5" title="Hapus foto" onclick="deletePhoto('+p.id+')">🗑️</button>'
+    +'</div></div>'
+  ).join('')||'<p class="muted">Belum ada PAP. Kirim foto pertama kalian!</p>';
 }
 async function toggleCapsule(id){await syncFromCloud();let p=currentData.photos.find(x=>x.id===id);if(p){p.capsule=!p.capsule;await saveToCloud();render();}}
 async function deletePhoto(id){
