@@ -188,11 +188,13 @@ footer{text-align:center;color:#0369a1;font-size:12px;padding:16px 20px 24px;fon
     s.defer = true;
     document.head.appendChild(s);
   })();
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "9a5a3264-a162-4a42-a396-10495ceb96b6",
       safari_web_id: "web.onesignal.auto.424123c9-df63-4140-aac8-764c37d1fc19",
+      serviceWorkerParam: { scope: "/couple-space/" },
+      serviceWorkerPath: "couple-space/OneSignalSDKWorker.js",
       notifyButton: { enable: true },
     });
   });
