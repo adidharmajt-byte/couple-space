@@ -239,17 +239,60 @@ function launchShinchanConfetti(){
   draw();
 }
 
+function zoomCapsulePhoto(id){
+  const p = (currentData.photos || []).find(x => x.id === id);
+  if(!p) return;
+  const old = $('scrapZoomBox');
+  if(old) old.remove();
+  const box = document.createElement('div');
+  box.id = 'scrapZoomBox';
+  box.className = 'scrap-zoom-overlay';
+  box.onclick = e => { if(e.target === box) box.remove(); };
+  box.innerHTML = '<div class="scrap-zoom-card">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+    + '<span class="cute-name">💌 ' + esc(p.by) + '</span>'
+    + '<button type="button" class="capsule-close" onclick="document.getElementById(\'scrapZoomBox\').remove()">✕ Tutup</button></div>'
+    + '<img src="' + p.data + '" alt="Kenangan">'
+    + '<div style="text-align:right;margin-top:6px"><small class="muted">📅 ' + new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) + '</small></div>'
+    + (p.note ? '<div class="polaroid-note">“' + esc(p.note) + '”</div>' : '')
+    + (p.caption ? '<div class="polaroid-caption">' + esc(p.caption) + '</div>' : '')
+    + '</div>';
+  document.body.appendChild(box);
+}
+
 function showAnniversaryModal(){
   launchShinchanConfetti();
-  let selected=currentData.photos.filter(p=>p.capsule);
+  let selected = currentData.photos.filter(p=>p.capsule);
   const letterHTML='<div class="anniv-letter"><div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p></div>';
-  const photosHTML=selected.length ? selected.map(p=>
-    '<div class="polaroid-card"><div class="polaroid-tape"></div><img src="'+p.data+'" alt="Kenangan">'
-    +'<div class="polaroid-meta"><span class="cute-name">💌 '+esc(p.by)+'</span><small class="muted">📅 '+new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small></div>'
-    +(p.note?'<div class="polaroid-note">“'+esc(p.note)+'”</div>':'')
-    +(p.caption?'<div class="polaroid-caption">'+esc(p.caption)+'</div>':'')+'</div>'
-  ).join('') : '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
-  $('capsuleModalBody').innerHTML=letterHTML+photosHTML;
+  
+  const themes = [
+    { cls: 'style-corkboard', label: '🪵 Papan Kenangan' },
+    { cls: 'style-filmstamp', label: '🎞️ Klise & Prangko' },
+    { cls: 'style-tornpaper', label: '✂️ Jurnal Kasukabe' }
+  ];
+
+  let clustersHTML = '';
+  if(selected.length){
+    clustersHTML += '<p class="muted" style="text-align:center;margin:0;font-size:12px">✨ Ketuk foto di dalam bingkai untuk memperbesar & baca pesan ✨</p>';
+    for(let i = 0; i < selected.length; i += 3){
+      const group = selected.slice(i, i + 3);
+      const theme = themes[Math.floor(i / 3) % themes.length];
+      const photosMarkup = group.map(p =>
+        '<div class="scrap-photo" onclick="zoomCapsulePhoto(' + p.id + ')">'
+        + '<img src="' + p.data + '" alt="Kenangan">'
+        + '<div class="scrap-mini-cap">' + esc(p.note || p.by) + '</div>'
+        + '</div>'
+      ).join('');
+      clustersHTML += '<div class="scrap-cluster ' + theme.cls + '">'
+        + '<span class="scrap-cluster-label">' + theme.label + '</span>'
+        + '<div class="scrap-stack count-' + group.length + '">' + photosMarkup + '</div>'
+        + '</div>';
+    }
+  } else {
+    clustersHTML = '<p class="muted" style="text-align:center">Belum ada foto yang dikunci di kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
+  }
+
+  $('capsuleModalBody').innerHTML = letterHTML + clustersHTML;
   $('capsuleModal').classList.remove('hidden');
 }
 
