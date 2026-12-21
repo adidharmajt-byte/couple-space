@@ -125,6 +125,26 @@
     <div class="capsule-body" id="capsuleModalBody"></div>
   </div>
 </div>
+<div id="profileModal" class="capsule-modal hidden">
+  <div class="capsule-box" style="max-width:380px">
+    <div class="capsule-head">
+      <h3>👤 Atur Profil Kamu</h3>
+      <button class="capsule-close" id="closeProfile">✕ Tutup</button>
+    </div>
+    <div class="capsule-body">
+      <p class="muted" style="margin-top:0">Pilih avatar Kasukabe atau upload foto dari galeri HP-mu:</p>
+      <div class="avatar-picker">
+        <button type="button" class="av-opt" data-preset="avatarpria.png"><img src="avatarpria.png" alt="Pria"><span>Avatar Cowok</span></button>
+        <button type="button" class="av-opt" data-preset="avatarwanita.png"><img src="avatarwanita.png" alt="Wanita"><span>Avatar Cewek</span></button>
+      </div>
+      <label class="muted" style="display:block;margin:10px 0 6px;font-weight:700">Atau upload foto profil sendiri:</label>
+      <input type="file" id="avatarUpload" accept="image/*">
+      <label class="muted" style="display:block;margin:10px 0 6px;font-weight:700">Bio / Status Singkat:</label>
+      <input id="profileBioInput" maxlength="40" placeholder="Contoh: Lagi kangen berat 🩵">
+      <button id="saveProfileBtn" style="margin-top:12px;width:100%">Simpan Profil ✨</button>
+    </div>
+  </div>
+</div>
 
 <footer>★ Dibuat dengan penuh cinta ★ Our Little Space</footer>
 <script src="app.js"></script>
