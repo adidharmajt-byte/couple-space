@@ -57,10 +57,19 @@
 <p class="muted" id="gateMsg">Status: Terhubung ke server Kasukabe ✨</p>
 <div id="created" class="hidden"><p>Kode ruang kalian (simpan & bagikan ke pasangan):</p><div class="code" id="codeOut"></div><button class="secondary" id="copyCode">Salin kode</button></div>
 </section>
-
 <section id="app">
-<div class="panel"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><h2 id="welcome" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:18px">Hai, partner kesayangan! 🌈</h2><p class="muted" id="roomInfo" style="margin:0;font-size:12px">Ruang pribadi kalian berdua.</p></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="light" id="notifBtn" onclick="daftarNotifHP()" style="padding:8px 10px;font-size:13px">🔔 Notif</button><button class="light" id="refreshBtn" title="Segarkan" style="padding:8px 11px;font-size:14px">🔄</button><button class="light" id="leave" style="padding:8px 12px;font-size:13px">Keluar</button></div></div></div>
-
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+    <p class="muted" id="roomInfo" style="margin:0;font-size:12px">Ruang pribadi kalian berdua.</p>
+    <div style="display:flex;gap:6px;flex-shrink:0">
+      <button class="light" id="notifBtn" onclick="daftarNotifHP()" style="padding:6px 10px;font-size:12px">🔔 Notif</button>
+      <button class="light" id="refreshBtn" title="Segarkan" style="padding:6px 10px;font-size:13px">🔄</button>
+      <button class="light" id="leave" style="padding:6px 10px;font-size:12px">Keluar</button>
+    </div>
+  </div>
+  <div id="coupleProfiles" class="couple-profiles"></div>
+</div>
+  
 <div class="tabs">
   <button class="active" data-tab="pap"><span class="tab-ico">📸</span><span>PAP</span></button>
   <button data-tab="mood"><span class="tab-ico">🖍️</span><span>Mood</span></button>
