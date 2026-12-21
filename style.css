@@ -228,3 +228,86 @@ footer{text-align:center;color:#0284c7;font-size:12.5px;padding:14px 20px 26px;f
   header h1{font-size:19px}
   .feeditem{max-width:96%}
 }
+
+/* --- KAPSUL KENANGAN: 3 GAYA KOLASE SCRAPBOOK BERTUMPUK --- */
+.scrap-cluster{position:relative;border-radius:24px;padding:24px 12px 20px;margin:4px 0;overflow:hidden}
+.scrap-cluster-label{position:absolute;top:8px;right:12px;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+
+/* GAYA 1: PAPAN GABUS & JEPITAN KAYU */
+.style-corkboard{
+  background-color:#e6c29f;
+  background-image:radial-gradient(rgba(161,110,63,.28) 1.5px, transparent 1.5px),radial-gradient(rgba(255,243,224,.35) 1.5px, transparent 1.5px);
+  background-size:16px 16px;background-position:0 0,8px 8px;
+  border:4px solid #b47b48;box-shadow:inset 0 0 18px rgba(101,60,24,.35),0 8px 20px rgba(0,0,0,.15);
+}
+.style-corkboard::before{content:"";position:absolute;top:16px;left:-10px;right:-10px;height:18px;border-bottom:2.5px dashed #78350f;border-radius:50%;pointer-events:none}
+.style-corkboard .scrap-cluster-label{background:#78350f;color:#fef3c7}
+.style-corkboard .scrap-photo::before{
+  content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  width:14px;height:24px;background:linear-gradient(90deg,#d97706,#f59e0b,#b45309);
+  border-radius:3px;box-shadow:0 3px 5px rgba(0,0,0,.3);z-index:6;
+}
+
+/* GAYA 2: LEMBAR FILM ANALOG & PRANGKO */
+.style-filmstamp{
+  background:#1e293b;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent 14px,rgba(255,255,255,.15) 14px,rgba(255,255,255,.15) 22px);
+  background-size:100% 10px;background-repeat:repeat-x;background-position:0 6px;
+  border:3px solid #334155;box-shadow:0 10px 24px rgba(15,23,42,.35);
+}
+.style-filmstamp .scrap-cluster-label{background:#fb7185;color:#fff;border:1.5px dashed #fff}
+.style-filmstamp .scrap-photo{
+  background:#fffdf9!important;border:2px dashed #94a3b8!important;
+  outline:4px solid #fffdf9;box-shadow:0 8px 18px rgba(0,0,0,.45)!important;
+}
+.style-filmstamp .scrap-photo::after{
+  content:"KASUKABE\A LOVE MAIL";white-space:pre;position:absolute;bottom:6px;right:6px;
+  font-size:8px;font-weight:700;line-height:1.1;color:#e11d48;border:1.5px solid rgba(225,29,72,.5);
+  padding:2px 4px;border-radius:4px;transform:rotate(-12deg);opacity:.8;pointer-events:none;
+}
+
+/* GAYA 3: SOBEKAN KERTAS & STIKER LUCU */
+.style-tornpaper{
+  background:#fffbeb;
+  background-image:linear-gradient(rgba(251,191,36,.22) 1px, transparent 1px);
+  background-size:100% 22px;
+  border:3px dashed #f59e0b;box-shadow:0 8px 20px rgba(245,158,11,.18);
+}
+.style-tornpaper .scrap-cluster-label{background:#38bdf8;color:#fff}
+.style-tornpaper .scrap-photo{
+  background:#ffffff!important;border-radius:2px!important;
+  border-bottom:4px dashed #cbd5e1!important;
+  box-shadow:0 8px 16px rgba(0,0,0,.14)!important;
+}
+.style-tornpaper .scrap-photo::before{
+  content:"🦖✨";position:absolute;top:-10px;right:-8px;font-size:16px;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));z-index:6;
+}
+
+/* TATA LETAK TUMPUKAN OTOMATIS (1, 2, ATAU 3 FOTO) */
+.scrap-stack{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px 4px 6px;min-height:190px}
+.scrap-photo{
+  background:#fff;padding:8px 8px 24px;border-radius:8px;width:46%;max-width:175px;
+  position:relative;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.22);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),z-index .1s;
+}
+.scrap-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block}
+.scrap-mini-cap{font-family:'Patrick Hand',cursive;font-size:13px;color:#334155;text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 1 Foto Tunggal */
+.scrap-stack.count-1 .scrap-photo{width:76%;max-width:250px;transform:rotate(-1.5deg)}
+/* 2 Foto Bertumpuk Diagonal */
+.scrap-stack.count-2 .scrap-photo:nth-child(1){transform:rotate(-5deg) translateX(8px);z-index:1}
+.scrap-stack.count-2 .scrap-photo:nth-child(2){transform:rotate(4deg) translateX(-8px) translateY(10px);z-index:2}
+/* 3 Foto Bertumpuk Segitiga Artistik */
+.scrap-stack.count-3 .scrap-photo{width:45%}
+.scrap-stack.count-3 .scrap-photo:nth-child(1){transform:rotate(-6deg) translate(10px,4px);z-index:1}
+.scrap-stack.count-3 .scrap-photo:nth-child(2){transform:rotate(5deg) translate(-10px,-2px);z-index:2}
+.scrap-stack.count-3 .scrap-photo:nth-child(3){transform:rotate(-2deg) translateY(-14px);z-index:3;width:48%}
+
+.scrap-photo:hover,.scrap-photo:active{transform:scale(1.06) rotate(0deg)!important;z-index:15!important}
+
+/* LIGHTBOX ZOOM SAAT FOTO DIKETUK */
+.scrap-zoom-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);backdrop-filter:blur(6px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s ease}
+.scrap-zoom-card{background:#fff;padding:14px 14px 20px;border-radius:14px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:3px solid #38bdf8;position:relative}
+.scrap-zoom-card img{width:100%;border-radius:8px;display:block}
