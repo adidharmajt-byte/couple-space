@@ -239,43 +239,64 @@ function launchShinchanConfetti(){
   draw();
 }
 
+function openPinDetail(id){
+  const p = (currentData.photos || []).find(x => x.id === id);
+  if(!p) return;
+  const old = $('pinDetailModal');
+  if(old) old.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'pinDetailModal';
+  overlay.className = 'pin-detail-overlay';
+  overlay.onclick = e => { if(e.target === overlay) overlay.remove(); };
+  overlay.innerHTML = '<div class="pin-detail-card">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+    + '<span class="cute-name">💌 ' + esc(p.by) + '</span>'
+    + '<button type="button" class="capsule-close" onclick="document.getElementById(\'pinDetailModal\').remove()">✕ Tutup</button></div>'
+    + '<img src="' + p.data + '" alt="Kenangan">'
+    + '<div style="text-align:center;margin-top:8px"><span class="capsule-counter">📅 ' + new Date(p.date).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + '</span></div>'
+    + (p.note ? '<div class="polaroid-note">“' + esc(p.note) + '”</div>' : '')
+    + (p.caption ? '<div class="polaroid-caption">' + esc(p.caption) + '</div>' : '<p class="muted" style="text-align:center;margin:6px 0 0">Momen spesial berdua 🤍</p>')
+    + '</div>';
+  document.body.appendChild(overlay);
+}
+
+function openMadingAlbum(){
+  const selected = (currentData.photos || []).filter(p => p.capsule);
+  const old = $('madingFullModal');
+  if(old) old.remove();
+  const board = document.createElement('div');
+  board.id = 'madingFullModal';
+  board.className = 'mading-fullscreen';
+  const cardsHTML = selected.length ? selected.map(p =>
+    '<div class="mading-card" onclick="openPinDetail(' + p.id + ')">'
+    + '<span class="mading-pin"></span>'
+    + '<img src="' + p.data + '" alt="Kenangan">'
+    + '<div class="mading-card-title">' + esc(p.note || new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})) + '</div>'
+    + '</div>'
+  ).join('') : '<p style="grid-column:1/-1;text-align:center;color:#78350f;background:rgba(255,255,255,.85);padding:16px;border-radius:16px">Belum ada foto yang dimasukkan ke dalam kapsul kenangan 💕</p>';
+
+  board.innerHTML = '<div class="mading-topbar">'
+    + '<h3>📌 Mading Kenangan Kita (' + selected.length + ')</h3>'
+    + '<button type="button" class="capsule-close" onclick="document.getElementById(\'madingFullModal\').remove()">✕ Kembali</button>'
+    + '</div>'
+    + '<div class="mading-scroll">'
+    + '<p style="text-align:center;font-size:12px;font-weight:700;color:#78350f;margin:0 0 14px">✨ Ketuk foto di mading untuk melihat tanggal & pesan ✨</p>'
+    + '<div class="mading-wall">' + cardsHTML + '</div>'
+    + '</div>';
+  document.body.appendChild(board);
+}
+
 function showAnniversaryModal(){
   launchShinchanConfetti();
-  let selected = currentData.photos.filter(p=>p.capsule);
-  const letterHTML='<div class="anniv-letter"><div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div><div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div><p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p></div>';
-  
-  const boards = [
-    { cls: 'mading-cork', title: '📌 MADING KENANGAN KITA #1' },
-    { cls: 'mading-sky', title: '📌 MADING KASUKABE #2' },
-    { cls: 'mading-cream', title: '📌 MADING CERITA BERDUA #3' }
-  ];
+  const count = (currentData.photos || []).filter(p => p.capsule).length;
+  const letterHTML = '<div class="anniv-letter">'
+    + '<div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>'
+    + '<div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div>'
+    + '<p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p>'
+    + '</div>'
+    + '<button type="button" class="btn-celebrate" style="width:100%;margin-top:4px" onclick="openMadingAlbum()">📌 Buka Album Mading Kenangan (' + count + ' Foto)</button>';
 
-  let boardsHTML = '';
-  if(selected.length){
-    for(let i = 0; i < selected.length; i += 4){
-      const group = selected.slice(i, i + 4);
-      const boardIndex = Math.floor(i / 4);
-      const board = boards[boardIndex % boards.length];
-      const boardTitle = board.title.replace(/#\d+/, '#' + (boardIndex + 1));
-      const itemsMarkup = group.map(p =>
-        '<div class="mading-item">'
-        + '<span class="mading-pin"></span>'
-        + '<img src="' + p.data + '" alt="Kenangan">'
-        + (p.note ? '<div class="mading-note">“' + esc(p.note) + '”</div>' : '')
-        + (p.caption ? '<div class="mading-cap">' + esc(p.caption) + '</div>' : '')
-        + '<span class="mading-date">💌 ' + esc(p.by) + ' · ' + new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'short'}) + '</span>'
-        + '</div>'
-      ).join('');
-      boardsHTML += '<div class="mading-board ' + board.cls + '">'
-        + '<div class="mading-title">' + boardTitle + '</div>'
-        + '<div class="mading-grid count-' + group.length + '">' + itemsMarkup + '</div>'
-        + '</div>';
-    }
-  } else {
-    boardsHTML = '<p class="muted" style="text-align:center">Belum ada foto yang dipin di mading kapsul, tapi surat cinta ini tetap spesial untuk kita berdua! 💕</p>';
-  }
-
-  $('capsuleModalBody').innerHTML = letterHTML + boardsHTML;
+  $('capsuleModalBody').innerHTML = letterHTML;
   $('capsuleModal').classList.remove('hidden');
 }
 
