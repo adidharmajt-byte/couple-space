@@ -239,27 +239,6 @@ function launchShinchanConfetti(){
   draw();
 }
 
-function zoomCapsulePhoto(id){
-  const p = (currentData.photos || []).find(x => x.id === id);
-  if(!p) return;
-  const old = $('scrapZoomBox');
-  if(old) old.remove();
-  const box = document.createElement('div');
-  box.id = 'scrapZoomBox';
-  box.className = 'scrap-zoom-overlay';
-  box.onclick = e => { if(e.target === box) box.remove(); };
-  box.innerHTML = '<div class="scrap-zoom-card">'
-    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
-    + '<span class="cute-name">💌 ' + esc(p.by) + '</span>'
-    + '<button type="button" class="capsule-close" onclick="document.getElementById(\'scrapZoomBox\').remove()">✕ Tutup</button></div>'
-    + '<img src="' + p.data + '" alt="Kenangan">'
-    + '<div style="text-align:right;margin-top:6px"><small class="muted">📅 ' + new Date(p.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) + '</small></div>'
-    + (p.note ? '<div class="polaroid-note">“' + esc(p.note) + '”</div>' : '')
-    + (p.caption ? '<div class="polaroid-caption">' + esc(p.caption) + '</div>' : '')
-    + '</div>';
-  document.body.appendChild(box);
-}
-
 function showAnniversaryModal(){
   launchShinchanConfetti();
   let selected = currentData.photos.filter(p=>p.capsule);
