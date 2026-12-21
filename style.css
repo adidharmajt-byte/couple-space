@@ -229,88 +229,86 @@ footer{text-align:center;color:#0284c7;font-size:12.5px;padding:14px 20px 26px;f
   .feeditem{max-width:96%}
 }
 
-/* --- KAPSUL KENANGAN: KONSEP MADING BERPIN (SEMUA FOTO TERLIHAT UTUH) --- */
-.mading-board{
-  position:relative;
-  border-radius:18px;
-  padding:36px 12px 20px;
-  margin:6px 0;
-  border:7px solid #a16207;
-  box-shadow:inset 0 0 22px rgba(69,26,3,.35), 0 10px 24px rgba(15,23,42,.22), 0 0 0 2px #fde68a;
-  overflow:hidden;
-}
-/* 3 Variasi Warna Papan Mading */
-.mading-cork{
+/* --- ALBUM MADING BESAR LAYAR PENUH --- */
+.mading-fullscreen{
+  position:fixed;inset:0;z-index:10000;
   background-color:#dfb58c;
   background-image:radial-gradient(rgba(146,64,14,.25) 1.5px, transparent 1.5px), radial-gradient(rgba(255,251,235,.35) 1.5px, transparent 1.5px);
-  background-size:16px 16px;background-position:0 0, 8px 8px;
+  background-size:18px 18px;background-position:0 0, 9px 9px;
+  border:8px solid #92400e;
+  box-shadow:inset 0 0 30px rgba(69,26,3,.45);
+  display:flex;flex-direction:column;
+  animation:fadeIn .25s ease;
 }
-.mading-sky{
-  background-color:#bae6fd;
-  background-image:radial-gradient(#7dd3fc 2px, transparent 2px);
-  background-size:18px 18px;
-  border-color:#0284c7;box-shadow:inset 0 0 18px rgba(3,105,161,.2), 0 10px 24px rgba(2,132,199,.22), 0 0 0 2px #fff;
+.mading-topbar{
+  background:linear-gradient(135deg,#92400e,#b45309);
+  color:#fef3c7;padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:3px dashed #fde68a;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  flex-shrink:0;
 }
-.mading-cream{
-  background-color:#fef3c7;
-  background-image:linear-gradient(rgba(245,158,11,.18) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(245,158,11,.18) 1.5px, transparent 1.5px);
-  background-size:20px 20px;
-  border-color:#d97706;
+.mading-topbar h3{margin:0;font-size:17px;letter-spacing:.5px}
+.mading-scroll{
+  flex:1;overflow-y:auto;padding:24px 14px 40px;
 }
-
-.mading-title{
-  position:absolute;top:8px;left:50%;transform:translateX(-50%) rotate(-1deg);
-  background:#fffdf9;color:#78350f;border:2px dashed #d97706;
-  font-size:11px;font-weight:700;padding:2px 12px;border-radius:6px;
-  box-shadow:0 3px 6px rgba(0,0,0,.15);white-space:nowrap;z-index:10;
-}
-.mading-sky .mading-title{color:#0369a1;border-color:#38bdf8}
-
-/* Grid Acak Mading (Semua Foto Langsung Terlihat Utuh) */
-.mading-grid{
+.mading-wall{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
-  gap:18px 12px;
+  gap:22px 14px;
+  max-width:560px;
+  margin:0 auto;
   align-items:start;
-  padding-top:6px;
 }
-.mading-item{
+.mading-card{
   background:#ffffff;
-  padding:8px 8px 12px;
+  padding:8px 8px 14px;
   border-radius:6px;
   position:relative;
-  box-shadow:2px 6px 14px rgba(15,23,42,.24);
+  cursor:pointer;
+  box-shadow:3px 8px 16px rgba(15,23,42,.28);
   border:1.5px solid #f1f5f9;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
 }
-.mading-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block}
+.mading-card:active{transform:scale(1.05) rotate(0deg)!important}
+.mading-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block}
+.mading-card-title{
+  font-family:'Patrick Hand',cursive;font-size:15px;font-weight:700;
+  color:#0284c7;text-align:center;margin-top:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 
-/* JARUM PUSH PIN DI ATAS SETIAP FOTO */
+/* Jarum Push Pin Warna-Warni */
 .mading-pin{
   position:absolute;top:-9px;left:50%;transform:translateX(-50%);
-  width:16px;height:16px;border-radius:50%;
+  width:17px;height:17px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%, #fda4af, #e11d48 70%);
-  box-shadow:0 4px 5px rgba(0,0,0,.38), inset 0 -2px 3px rgba(0,0,0,.3);
-  z-index:8;
+  box-shadow:0 4px 6px rgba(0,0,0,.4), inset 0 -2px 3px rgba(0,0,0,.3);
+  z-index:5;
 }
 .mading-pin::after{
-  content:"";position:absolute;top:12px;left:7px;width:2px;height:5px;
+  content:"";position:absolute;top:13px;left:7px;width:2px;height:6px;
   background:#64748b;transform:rotate(25deg);z-index:-1;
 }
-.mading-item:nth-child(2n) .mading-pin{background:radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7 70%)}
-.mading-item:nth-child(3n) .mading-pin{background:radial-gradient(circle at 35% 35%, #fef08a, #eab308 70%)}
-.mading-item:nth-child(4n) .mading-pin{background:radial-gradient(circle at 35% 35%, #86efac, #16a34a 70%)}
+.mading-card:nth-child(2n) .mading-pin{background:radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7 70%)}
+.mading-card:nth-child(3n) .mading-pin{background:radial-gradient(circle at 35% 35%, #fef08a, #eab308 70%)}
+.mading-card:nth-child(4n) .mading-pin{background:radial-gradient(circle at 35% 35%, #86efac, #16a34a 70%)}
 
-/* Posisi Acak Alami Seperti Ditempel Manual di Mading */
-.mading-item:nth-child(1){transform:rotate(-3deg)}
-.mading-item:nth-child(2){transform:rotate(2.8deg) translateY(10px)}
-.mading-item:nth-child(3){transform:rotate(2.2deg)}
-.mading-item:nth-child(4){transform:rotate(-2.6deg) translateY(8px)}
+/* Sudut Miring Acak Seperti Ditempel Manual di Mading */
+.mading-card:nth-child(4n+1){transform:rotate(-2.8deg)}
+.mading-card:nth-child(4n+2){transform:rotate(2.6deg) translateY(10px)}
+.mading-card:nth-child(4n+3){transform:rotate(2.1deg)}
+.mading-card:nth-child(4n+4){transform:rotate(-2.4deg) translateY(8px)}
 
-/* Jika hanya ada 1 atau 3 foto di papan terakhir */
-.mading-grid.count-1{grid-template-columns:1fr;max-width:260px;margin:0 auto}
-.mading-grid.count-1 .mading-item{transform:rotate(-1.5deg)}
-.mading-grid.count-3 .mading-item:nth-child(3){grid-column:1 / -1;max-width:65%;margin:6px auto 0;transform:rotate(-1.8deg)}
-
-.mading-note{font-family:'Patrick Hand',cursive;font-size:15px;font-weight:700;color:#0284c7;text-align:center;margin-top:6px;line-height:1.2}
-.mading-cap{font-family:'Patrick Hand',cursive;font-size:13px;color:#475569;text-align:center;margin-top:3px;line-height:1.25}
-.mading-date{display:block;text-align:center;font-size:10px;color:#94a3b8;margin-top:4px}
+/* Pop-up Detail Foto Saat Pin Diklik */
+.pin-detail-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,.82);backdrop-filter:blur(6px);
+  z-index:10010;display:flex;align-items:center;justify-content:center;padding:16px;
+  animation:fadeIn .2s ease;
+}
+.pin-detail-card{
+  background:#ffffff;padding:14px 14px 20px;border-radius:16px;
+  width:100%;max-width:390px;border:3px solid #38bdf8;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative;
+}
+.pin-detail-card img{width:100%;border-radius:8px;display:block;border:1px solid #e0f2fe}
