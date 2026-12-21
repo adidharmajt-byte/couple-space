@@ -292,9 +292,9 @@ function showAnniversaryModal(){
   const letterHTML = '<div class="anniv-letter">'
     + '<div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#0284c7;letter-spacing:1px">★ HAPPY ANNIVERSARY ★</div>'
     + '<div class="anniv-names">AKU ❤️ & ❤️ KAMU</div></div>'
-    + '<p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Seperti Shin-chan yang selalu ceria dan Shiro yang selalu setia, semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🖍️🦖🩵🤍</p>'
+    + '<p class="anniv-msg">Selamat hari jadi untuk kita berdua! 🥳✨ Terima kasih sudah jadi partner terbaik, tempat pulang paling nyaman, dan teman seru-seruan di dunia kecil kita.<br><br>Semoga langkah kita ke depan selalu penuh tawa, saling menguatkan, dan makin sayang setiap harinya. <b>I love you endlessly!</b> 🌷🌷🩵🤍</p>'
     + '</div>'
-    + '<button type="button" class="btn-celebrate" style="width:100%;margin-top:4px" onclick="openMadingAlbum()">📌 Buka Album Mading Kenangan (' + count + ' Foto)</button>';
+    + '<button type="button" class="btn-celebrate" style="width:100%;margin-top:4px" onclick="openMadingAlbum()">📌 Buka Album (' + count + ' Foto)</button>';
 
   $('capsuleModalBody').innerHTML = letterHTML;
   $('capsuleModal').classList.remove('hidden');
